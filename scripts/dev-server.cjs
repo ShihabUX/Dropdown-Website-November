@@ -19,7 +19,9 @@ http.createServer(async (req,res)=>{
   return;
  }
  let file;
- try {file=path.resolve(root,'.'+decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname));}
+ const page = url.pathname === '/' ? '/index.html'
+   : ['/work', '/work/'].includes(url.pathname) ? '/work/index.html' : url.pathname;
+ try {file=path.resolve(root,'.'+decodeURIComponent(page));}
  catch {res.writeHead(400);res.end();return;}
  if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
  fs.readFile(file,(error,bytes)=>{

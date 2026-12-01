@@ -46,6 +46,24 @@ Open http://127.0.0.1:8090. This serves the static site and its inquiry API. Wit
 
 ## Edit files
 
+### Work exhibition
+
+Open `/work` on the same local Node server to browse the twelve interactive projects.
+The gallery is static HTML, and each project loads its JavaScript when opened.
+A URL such as `/work?project=relay` opens a project directly.
+The demos keep their sample records in browser memory for the current page visit.
+Use **Reset experience** inside a project to restore its initial records.
+
+The gallery order, project descriptions, categories and modes live in
+`public/work/registry.js`. Cover compositions live in `public/work/covers.js`;
+the numbered modules in `public/work/demos/` implement their respective experiences.
+After editing the registry, covers, or shared header/footer markup, run
+`node scripts/render-work.mjs` and include the refreshed `public/work/index.html`.
+Run `node scripts/test-work.cjs` against the local server with the Playwright
+and Chromium settings described below. No install or production build is required.
+
+### Homepage
+
 - public/index.html: page structure, text, FAQ and form
 - public/style.css: colors, layout, responsive styles and motion
 - public/app.js: filters, service expansion and inquiry submission

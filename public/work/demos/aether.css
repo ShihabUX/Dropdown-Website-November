@@ -1,0 +1,45 @@
+.ae-product {background:#f4efe6;color:#30281f;min-height:100%;font:15px/1.45 Arial,sans-serif;container-type:inline-size}
+.ae-head,.ae-rule,.ae-slider {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ae-head {border-bottom:1px solid #c7bdaf;padding:18px 6%}
+.ae-head strong {font:36px Georgia,serif;letter-spacing:-.09em}
+.ae-body {padding:22px 6% 36px}
+.ae-rule {margin:18px 0}
+.ae-rule :is(h2,h3),.ae-app h3 {font:normal clamp(24px,5cqw,44px)/1 Georgia,serif;margin:0}
+.ae-rule :is(small,span),.ae-head span,.ae-object small {font:11px/1.4 monospace;letter-spacing:.08em}
+.ae-compare,.ae-pack,.ae-poster,.ae-app {position:relative;overflow:hidden;min-height:230px}
+.ae-compare {height:clamp(230px,47cqw,400px)}
+.ae-brush {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;clip-path:inset(0 0 0 var(--cut))}
+.ae-before,.ae-after {position:absolute;inset:0;display:grid;align-content:end;padding:5%;background:#d6caba}
+.ae-before span {font:bold 7cqw/1 Arial;letter-spacing:-.06em}
+.ae-after {clip-path:inset(0 calc(100% - var(--cut)) 0 0);color:white;background:#a4382a}
+.ae-after img,.ae-poster img {position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+.ae-after strong,.ae-after small,.ae-poster figcaption {position:relative;text-shadow:0 1px 6px #301610}
+.ae-after strong {font:normal 10cqw/1 Georgia,serif}
+.ae-compare > i {position:absolute;inset:0 auto 0 var(--cut);width:2px;background:white}
+.ae-slider {margin:12px 0 26px}
+.ae-slider input {accent-color:#a42f20;flex:1;min-width:100px;min-height:44px}
+.ae-choices,.ae-swatches {display:flex;flex-wrap:wrap;gap:8px}
+.ae-product button {border:1px solid #ab9e8d;background:#fffaf2;color:inherit;min-height:44px;padding:8px 14px}
+.ae-product [aria-pressed=true] {border-color:#30281f;box-shadow:inset 0 -3px #30281f}
+.ae-swatches i,.ae-catalog i {display:inline-block;width:18px;height:18px;vertical-align:middle;margin-right:8px;border:1px solid #988d7c}
+.ae-pack,.ae-app {background:var(--paper);color:var(--ink);padding:6%}
+.ae-object {display:flex;align-items:end;justify-content:center;gap:10px;min-height:190px}
+.ae-carton,.ae-bottle>span {display:grid;align-content:space-between;text-align:left;padding:12px}
+.ae-carton {width:110px;height:185px;background:var(--tint);color:var(--paper);box-shadow:inset -8px 0 #0002}
+.ae-carton i,.ae-bottle b {font:34px Georgia,serif}
+.ae-bottle {display:grid;justify-items:center}
+.ae-bottle>i {width:45px;height:35px;background:#252421}
+.ae-bottle>span {width:96px;height:122px;border-radius:12px 12px 6px 6px;color:#252421;background:linear-gradient(105deg,#827f76,#f3f1e7 35%,#b8b4a7)}
+.ae-poster {margin:0 0 14px;height:clamp(230px,52cqw,440px);color:white;display:grid;align-items:end;background:#963320}
+.ae-poster figcaption {padding:5%;display:grid;gap:10px}
+.ae-poster strong {font:normal clamp(28px,8cqw,68px)/1 Georgia,serif}
+.ae-poster-1 img {filter:sepia(.9);object-position:top}
+.ae-poster-2 img {filter:grayscale(.8) brightness(.65);transform:scale(1.25)}
+.ae-social {width:min(100%,340px);margin:auto}
+.ae-social .ae-poster {height:auto;aspect-ratio:1}
+.ae-social[data-shape="Portrait story"] .ae-poster {aspect-ratio:9/16}
+.ae-web {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%}
+.ae-catalog,.ae-email {max-width:360px;margin:auto}
+.ae-catalog button {display:flex;width:100%;text-align:left;align-items:center}
+.ae-catalog small {display:block}
+@container(max-width:520px){.ae-web{grid-template-columns:1fr}.ae-head strong{font-size:28px}}
