@@ -41,7 +41,7 @@ const output = `<!doctype html>
   <meta property="og:type" content="website"><meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}"><meta property="og:url" content="https://www.dropdowndigital.com/works">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/works/gallery.css"><link rel="stylesheet" href="/works/covers.css"><link rel="stylesheet" href="/works/overlay.css"><link rel="stylesheet" href="/works/experience.css"><link rel="stylesheet" href="/works/previews.css">
+  <link rel="stylesheet" href="/works/gallery.css"><link rel="stylesheet" href="/works/covers.css"><link rel="stylesheet" href="/works/overlay.css"><link rel="stylesheet" href="/works/experience.css"><link rel="stylesheet" href="/works/previews.css"><link rel="stylesheet" href="/mobile-nav.css">
 </head><body id="top"><div class="work-shell">
   <a class="skip" href="#work-gallery">Skip to projects</a>${siteChrome('header')}
   <main class="work-main">
@@ -66,6 +66,6 @@ const output = `<!doctype html>
     <div id="work-empty" hidden>No projects in this selection. <button type="button">Show all works</button></div>
     <section class="work-end"><div><h2>Your business could be next.</h2><p>Tell us what needs to work better. We’ll build around it.</p></div><a href="/#brief">Let’s talk <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></section>
   </main>${siteChrome('footer')}
-</div><script type="module" src="/works/gallery.js"></script></body></html>
+</div><script src="/mobile-nav.js" defer></script><script type="module" src="/works/gallery.js"></script></body></html>
 `;
 await writeFile(new URL('../public/works/index.html', import.meta.url), output);

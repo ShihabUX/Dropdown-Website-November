@@ -500,14 +500,6 @@ body { isolation:isolate; }
 }
 
 /* Static composition uses the same final coordinates without a scroll timeline. */
-/* Keep the exhibition reachable in the compact site header. */
-@media (max-width: 720px) {
- header > nav[aria-label="Main"] { display:flex; align-items:center; margin-left:auto; margin-right:clamp(10px,3vw,24px); }
- header > nav[aria-label="Main"] > a:not(.work-nav-link) { display:none; }
- header > nav > .work-nav-link { display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; }
- header:has(.work-nav-link) > .wordmark img { width:clamp(112px,29vw,164px); }
- header:has(.work-nav-link) > .nav-cta span { margin-left:5px; }
-}
 .launch-story:not(.is-story) .ls-store { left:-10.5%; transform:translateY(-24px) scale(.57); }
 .launch-story:not(.is-story) .ls-ad { right:24%; transform:scale(.82); }
 @media(max-width:700px) {
