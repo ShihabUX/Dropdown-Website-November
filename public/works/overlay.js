@@ -46,7 +46,7 @@ function makeShell() {
   dialog.setAttribute('aria-labelledby', 'wx-title');
   dialog.innerHTML = `
     <div class="wx-bar">
-      <span class="wx-brand" aria-hidden="true"><i></i>Work, unpacked</span>
+      <span class="wx-brand" aria-hidden="true"><i></i>Works, unpacked</span>
       <span class="wx-bar-title"></span>
       <div class="wx-navigation" role="group" aria-label="Navigate projects">
         <button type="button" class="wx-icon" data-step="-1" aria-label="Previous project">${icon('previous')}</button>

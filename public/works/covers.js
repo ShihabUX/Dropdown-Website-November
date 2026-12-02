@@ -1,6 +1,6 @@
 // Small, self-contained exhibition plates. The heavy interactive product loads on open.
 const photo = (number, eager = false) =>
-  `<img class="cv-photo" src="/work/art/collection-${number}.webp" width="512" height="512" alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+  `<img class="cv-photo" src="/works/art/collection-${number}.webp" width="512" height="512" alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
 const cell = (text, className) => `<span class="${className}">${text}</span>`;
 const bars = (heights) => heights.map(h => `<i style="--h:${h}%"></i>`).join('');
 const svg = (view, drawing) => `<svg viewBox="${view}" aria-hidden="true" focusable="false">${drawing}</svg>`;

@@ -46,19 +46,19 @@ Open http://127.0.0.1:8090. This serves the static site and its inquiry API. Wit
 
 ## Edit files
 
-### Work exhibition
+### Works exhibition
 
-Open `/work` on the same local Node server to browse the twelve interactive projects.
+Open `/works` on the same local Node server to browse the twelve interactive projects.
 The gallery is static HTML, and each project loads its JavaScript when opened.
-A URL such as `/work?project=relay` opens a project directly.
+A URL such as `/works?project=relay` opens a project directly.
 The demos keep their sample records in browser memory for the current page visit.
 Use **Reset experience** inside a project to restore its initial records.
 
 The gallery order, project descriptions, categories and modes live in
-`public/work/registry.js`. Cover compositions live in `public/work/covers.js`;
-the numbered modules in `public/work/demos/` implement their respective experiences.
+`public/works/registry.js`. Cover compositions live in `public/works/covers.js`;
+the numbered modules in `public/works/demos/` implement their respective experiences.
 After editing the registry, covers, or shared header/footer markup, run
-`node scripts/render-work.mjs` and include the refreshed `public/work/index.html`.
+`node scripts/render-work.mjs` and include the refreshed `public/works/index.html`.
 Run `node scripts/test-work.cjs` against the local server with the Playwright
 and Chromium settings described below. No install or production build is required.
 
@@ -189,11 +189,11 @@ Assets: `public/assets/atmosphere-desktop.gif`, `atmosphere-mobile.gif`, and `at
 
 Run `scripts/test-background.cjs` with the documented Playwright environment variables to check 390/768/1440px, finite playback, scroll depth, reduced motion, image fallback, data saving and no-JavaScript behavior.
 
-### Work 2.0 living gallery
+### Works 2.0 living gallery
 
-`/work` uses six generated website/brand recordings and six lightweight live interface previews. The gallery never mounts all twelve applications. Visible cards play together; offscreen cards, hidden tabs and cards behind the project dialog pause. Reduced motion and data saving show still previews. A visitor can pause all previews with the toolbar control.
+`/works` uses six generated website/brand recordings and six lightweight live interface previews. The gallery never mounts all twelve applications. Visible cards play together; offscreen cards, hidden tabs and cards behind the project dialog pause. Reduced motion and data saving show still previews. A visitor can pause all previews with the toolbar control.
 
-Project presentations use real responsive demo content. Preview, Laptop and Mobile support pause/replay, manual interruption and a seven-second idle resume that waits while a form field is focused. Explore and the original interactive view chips retain the business demos. Performance and SEO describe implemented Work-page features; they do not claim audit scores or rankings.
+Project presentations use real responsive demo content. Preview, Laptop and Mobile support pause/replay, manual interruption and a seven-second idle resume that waits while a form field is focused. Explore and the original interactive view chips retain the business demos. Performance and SEO describe implemented Works-page features; they do not claim audit scores or rankings.
 
 To regenerate recordings, start `node scripts/dev-server.cjs`, then in a second terminal run:
 
@@ -213,7 +213,7 @@ node scripts/record-work-previews.mjs --project=forma --force
 node scripts/render-work.mjs
 ```
 
-Captures render at 1440 × 900 and sample the shared timeline at 30 fps. FFmpeg produces silent 960 × 600 VP9 WebM, H.264/yuv420p fast-start MP4 and a WebP poster. The generator validates dimensions, duration and absence of audio with ffprobe, records codecs/file sizes/source fingerprints in `public/work/previews/manifest.json`, and skips matching fingerprints. Raw frames are temporary and are removed automatically. Commit generated assets alongside their source changes when publishing.
+Captures render at 1440 × 900 and sample the shared timeline at 30 fps. FFmpeg produces silent 960 × 600 VP9 WebM, H.264/yuv420p fast-start MP4 and a WebP poster. The generator validates dimensions, duration and absence of audio with ffprobe, records codecs/file sizes/source fingerprints in `public/works/previews/manifest.json`, and skips matching fingerprints. Raw frames are temporary and are removed automatically. Commit generated assets alongside their source changes when publishing.
 
 Verification:
 

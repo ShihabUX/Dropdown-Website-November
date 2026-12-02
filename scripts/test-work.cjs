@@ -9,7 +9,7 @@ const base = process.env.TEST_URL || 'http://127.0.0.1:8090';
     page.on('pageerror', e => errors.push(e.message));
     page.on('response', r => {if(r.status()>=400) errors.push(r.status()+' '+r.url());});
     page.on('request', r => requests.push(r.url()));
-    await page.goto(base+'/work');
+    await page.goto(base+'/works');
     await page.waitForFunction(()=>document.documentElement.style.getPropertyValue('--site-header-height'));
     const cards = page.locator('[data-project]');
     assert.equal(await cards.count(),12);
@@ -31,7 +31,7 @@ const base = process.env.TEST_URL || 'http://127.0.0.1:8090';
       await filter.click();
       assert.equal(await page.locator('[data-entry]:visible').count(),Number(await filter.locator('sup').textContent()));
     }
-    await page.click('[data-category="All work"]');
+    await page.click('[data-category="All works"]');
     await page.click('[data-layout=exhibition]');
     const ids = await cards.evaluateAll(els=>els.map(el=>el.dataset.project));
     const open = async id=>{
@@ -170,7 +170,7 @@ const base = process.env.TEST_URL || 'http://127.0.0.1:8090';
     await page.waitForSelector('dialog[open]',{state:'hidden'});
     await page.goForward();
     await page.waitForSelector('dialog[open] .wx-reset:enabled',{state:'attached'});
-    assert.match(await page.title(),/Work/);
+    assert.match(await page.title(),/Works/);
     assert.deepEqual(errors,[]);
     console.log('PASS 12 projects, '+modes+' modes, seven gallery viewports, filters, persistence, commerce, workflow, booking, Back/Forward and focus restoration.');
   } finally { await browser.close(); }

@@ -9,7 +9,7 @@ const editions = [
 const campaignNames=['Material study','Field notes','Night edition'];
 const headlines=['The shape of scent.','Earth, distilled.','After the light.'];
 const palettes=[['Carbon','#20201e'],['Bone','#f5eee1'],['Oxide','#a42f20'],['Lichen','#ced0b5']];
-const photo='/work/art/collection-4.webp';
+const photo='/works/art/collection-4.webp';
 const seed=()=>({edition:0,palette:2,composition:0,reveal:60,social:'Square post',surface:'Product page'});
 const choices=(items,selected,field)=>`<div class="ae-choices">${items.map((s,i)=>`<button data-key="${field}-${i}" data-field="${field}" data-index="${i}" aria-pressed="${selected===i}">${s}</button>`).join('')}</div>`;
 function objectStudy(edition,index){

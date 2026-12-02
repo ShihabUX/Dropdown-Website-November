@@ -1,5 +1,5 @@
 // Curated exhibition order. Each project mounts its own module only when opened.
-export const categories = ["All work", "Websites", "E-commerce", "Software", "Automation", "Lead generation", "Branding"];
+export const categories = ["All works", "Websites", "E-commerce", "Software", "Automation", "Lead generation", "Branding"];
 
 export const projects = [
   {

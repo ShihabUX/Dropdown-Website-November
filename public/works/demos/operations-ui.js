@@ -10,7 +10,7 @@ export const escapeText = value => String(value).replace(/[&<>"']/g, char => ({
 export function createCanvas(root, api, options) {
   if (!document.getElementById('operations-demo-styles')) {
     const css = document.createElement('link');
-    Object.assign(css, { id: 'operations-demo-styles', rel: 'stylesheet', href: '/work/demos/operations.css' });
+    Object.assign(css, { id: 'operations-demo-styles', rel: 'stylesheet', href: '/works/demos/operations.css' });
     document.head.append(css);
   }
   const state = api.state;

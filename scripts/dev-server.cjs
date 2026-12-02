@@ -18,9 +18,12 @@ http.createServer(async (req,res)=>{
   }catch{if(!res.writableEnded){res.writeHead(500,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false,message:'Unable to submit your inquiry.'}));}}
   return;
  }
+ if(['/work', '/work/'].includes(url.pathname)){
+  res.writeHead(301,{Location:'/works'+url.search});res.end();return;
+ }
  let file;
  const page = url.pathname === '/' ? '/index.html'
-   : ['/work', '/work/'].includes(url.pathname) ? '/work/index.html' : url.pathname;
+   : ['/works', '/works/'].includes(url.pathname) ? '/works/index.html' : url.pathname;
  try {file=path.resolve(root,'.'+decodeURIComponent(page));}
  catch {res.writeHead(400);res.end();return;}
  if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}

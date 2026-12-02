@@ -24,7 +24,7 @@ function choices(state) {
     `<button type="button" data-action="service" data-id="${name}" aria-pressed="${state.service===name}"><small>0${i+1}</small><b>${name}</b><span aria-hidden="true">↗</span></button>`).join('')}</div>`;
 }
 function view(state,mode) {
-  const photo='<img class="sc-arch" src="/work/demos/meridian-architecture.webp" width="990" height="660" alt="Afternoon light across an architectural colonnade">';
+  const photo='<img class="sc-arch" src="/works/demos/meridian-architecture.webp" width="990" height="660" alt="Afternoon light across an architectural colonnade">';
   if(mode==='Website'||mode==='Mobile') return `<div class="${mode==='Mobile'?'sc-meridian-phone':''}">${header}
     <div class="sc-meridian-cover"><div><small>Strategy &amp; operations</small><h2>Clarity at the<br><i>turning point.</i></h2><p>Independent counsel for leaders making consequential decisions.</p>${button('go','Explore our services','Services')}</div>${photo}</div>
     <div class="sc-body"><h3>Our practice</h3>${choices(state)}</div></div>`;

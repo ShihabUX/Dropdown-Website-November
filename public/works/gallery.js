@@ -22,7 +22,7 @@ function transition(change) {
   }
 }
 function filter(category) {
-  visible = projects.filter(p=>category==='All work'||p.categories.includes(category));
+  visible = projects.filter(p=>category==='All works'||p.categories.includes(category));
   transition(()=>{
     entries.forEach(el=>{el.hidden=!visible.some(p=>p.id===el.dataset.entry);});
     filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===category)));
@@ -40,7 +40,7 @@ layouts.forEach(b=>b.addEventListener('click',()=>{
   try {localStorage.setItem('work-layout',b.dataset.layout);} catch {}
 }));
 filters.forEach(b=>b.addEventListener('click',()=>filter(b.dataset.category)));
-document.querySelector('#work-empty button').addEventListener('click',()=>filter('All work'));
+document.querySelector('#work-empty button').addEventListener('click',()=>filter('All works'));
 const trigger = project=>grid.querySelector('[data-project="'+project.id+'"]');
 bindProjectHistory(projects,trigger);
 grid.addEventListener('click',event=>{

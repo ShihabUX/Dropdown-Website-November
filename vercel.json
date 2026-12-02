@@ -4,8 +4,11 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": "public",
+  "redirects": [
+    { "source": "/work", "destination": "/works", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/work", "destination": "/work/index.html" }
+    { "source": "/works", "destination": "/works/index.html" }
   ],
   "functions": {
     "api/inquiry.js": {

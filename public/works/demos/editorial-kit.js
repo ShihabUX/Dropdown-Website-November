@@ -5,7 +5,7 @@ export const escape = value => String(value).replace(/[&<>"']/g, character => ({
 })[character]);
 
 export function photo(name, description, className = '') {
-  return `<img src="/work/media/${name}.webp" class="${className}" alt="${escape(description)}" width="512" height="512" decoding="async">`;
+  return `<img src="/works/media/${name}.webp" class="${className}" alt="${escape(description)}" width="512" height="512" decoding="async">`;
 }
 
 export function options(values, selected) {

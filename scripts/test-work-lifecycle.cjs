@@ -8,7 +8,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
    const original=HTMLMediaElement.prototype.play,failed=new WeakSet();
    HTMLMediaElement.prototype.play=function(){if(!failed.has(this)){failed.add(this);return Promise.reject(new DOMException('Test autoplay restriction','NotAllowedError'));}return original.call(this);};
  });
- await page.goto((process.env.TEST_URL||'http://127.0.0.1:8090')+'/work');
+ await page.goto((process.env.TEST_URL||'http://127.0.0.1:8090')+'/works');
  await page.waitForTimeout(500);
  const video=page.locator('[data-entry="01"] video');
  assert(await video.evaluate(v=>v.paused),'rejected autoplay stays paused');

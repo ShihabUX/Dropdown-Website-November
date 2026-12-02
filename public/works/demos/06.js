@@ -25,7 +25,7 @@ function calendar(s) {
 }
 function view(s,mode) {
   let body;
-  if(mode==='Website') body=`<div class="sol-hero"><div><span>WELLNESS ATELIER</span><h2>Space to<br><em>unwind.</em></h2><p>Bodywork, breath and quiet movement, one session at a time.</p><button class="op-primary" data-go="Services">Find a session ↗</button></div><div class="sol-image"><img src="/work/art/collection-3.webp" alt="A ceramic bowl in soft natural light" width="512" height="512"></div></div><div class="sol-section"><small>AT THE STUDIO</small><h3 class="sol-title">Three ways to rest</h3>${serviceList(s)}</div>`;
+  if(mode==='Website') body=`<div class="sol-hero"><div><span>WELLNESS ATELIER</span><h2>Space to<br><em>unwind.</em></h2><p>Bodywork, breath and quiet movement, one session at a time.</p><button class="op-primary" data-go="Services">Find a session ↗</button></div><div class="sol-image"><img src="/works/art/collection-3.webp" alt="A ceramic bowl in soft natural light" width="512" height="512"></div></div><div class="sol-section"><small>AT THE STUDIO</small><h3 class="sol-title">Three ways to rest</h3>${serviceList(s)}</div>`;
   else if(mode==='Services') body=`<div class="sol-section"><small>THE TREATMENT MENU</small><h2>Studio sessions</h2>${serviceList(s)}</div>`;
   else if(mode==='Calendar') body=`<div class="sol-section"><small>APPOINTMENTS</small><h2>Find your time</h2>${calendar(s)}</div>`;
   else if(s.last) {

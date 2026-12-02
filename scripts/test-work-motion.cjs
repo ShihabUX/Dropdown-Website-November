@@ -6,7 +6,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8090';
  try{
  const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base+'/work');
+ await page.goto(base+'/works');
  await page.click('[data-layout=compact]');
  await page.locator('#work-gallery').scrollIntoViewIfNeeded();
  const state=()=>page.evaluate(()=>[...document.querySelectorAll('[data-entry]')].map(card=>({id:card.dataset.entry,paused:card.querySelector('[data-preview]').classList.contains('motion-paused'),time:card.querySelector('video')?.currentTime,phase:card.querySelector('.live-preview')?.dataset.phase})));
@@ -39,7 +39,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8090';
  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(200);assert((await state()).every(s=>s.paused));
  assert.deepEqual(errors,[]);
  await page.screenshot({path:'/tmp/work-motion-gallery.png'});
- const saver=await browser.newPage();await saver.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true,addEventListener(){}}}));await saver.goto(base+'/work');await saver.waitForTimeout(500);
+ const saver=await browser.newPage();await saver.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true,addEventListener(){}}}));await saver.goto(base+'/works');await saver.waitForTimeout(500);
  assert(await saver.locator('video').evaluateAll(v=>v.every(x=>x.paused&&!x.dataset.loaded)),'data saver avoids loading video');
  console.log('PASS all 12 moving previews, simultaneous playback, offscreen pause, global pause, overlay pause/resume, laptop scrolling, responsive mobile, manual commerce, reduced motion and data saver.');
  }finally{await browser.close();}
