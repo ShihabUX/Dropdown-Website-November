@@ -3,6 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { categories, projects } from '../public/work/registry.js';
 import { cover } from '../public/work/covers.js';
 
+let manifest={};try{manifest=JSON.parse(await readFile(new URL('../public/work/previews/manifest.json',import.meta.url),'utf8'));}catch{}
 const home = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 function siteChrome(tag) {
@@ -15,9 +16,11 @@ function siteChrome(tag) {
 
 function renderCard(project) {
   const label = project.status === 'internal_project' ? 'Internal project' : 'Studio concept';
+  const media=manifest[project.id];
+  const preview=media ? `<video class="preview-video" muted loop playsinline preload="none" poster="${media.poster}" aria-hidden="true"><source data-src="${media.webm.src}" type="video/webm"><source data-src="${media.mp4.src}" type="video/mp4"></video>` : '';
   return `<article class="exhibit" data-entry="${project.id}">
     <a href="/work?project=${project.slug}" data-project="${project.id}" aria-label="Explore ${escape(project.title)}, ${label}, ${escape(project.industry)}">
-      <div class="exhibit-art" data-preview aria-hidden="true">${cover(project.id)}</div>
+      <div class="exhibit-art" data-preview aria-hidden="true">${cover(project.id)}${preview}</div>
       <div class="exhibit-caption"><div class="exhibit-name"><span class="exhibit-no" aria-hidden="true">${project.id} /</span><h2>${escape(project.title)}</h2></div>
         <span class="exhibit-meta">${project.categories.join(' · ')}<small>${label}</small></span>
         <span class="exhibit-open" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div>
@@ -38,7 +41,7 @@ const output = `<!doctype html>
   <meta property="og:type" content="website"><meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}"><meta property="og:url" content="https://www.dropdowndigital.com/work">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/work/gallery.css"><link rel="stylesheet" href="/work/covers.css"><link rel="stylesheet" href="/work/overlay.css">
+  <link rel="stylesheet" href="/work/gallery.css"><link rel="stylesheet" href="/work/covers.css"><link rel="stylesheet" href="/work/overlay.css"><link rel="stylesheet" href="/work/experience.css"><link rel="stylesheet" href="/work/previews.css">
 </head><body id="top"><div class="work-shell">
   <a class="skip" href="#work-gallery">Skip to projects</a>${siteChrome('header')}
   <main class="work-main">
@@ -52,7 +55,7 @@ const output = `<!doctype html>
       <div class="work-filters" role="group" aria-label="Project categories">
         ${categories.map((category,index)=>`<button type="button" data-category="${category}" aria-pressed="${!index}">${category}<sup>${index ? projects.filter(p=>p.categories.includes(category)).length : projects.length}</sup></button>`).join('\n')}
       </div>
-      <div class="work-settings"><span id="work-count" aria-live="polite">12 projects</span>
+      <div class="work-settings"><button type="button" id="preview-pause" aria-pressed="false">Pause previews</button><span id="work-count" aria-live="polite">12 projects</span>
         <div class="view-options" role="group" aria-label="Gallery layout">
           ${['exhibition','compact'].map((layout,i)=>`<button type="button" data-layout="${layout}" aria-label="${layout === 'exhibition' ? 'Exhibition' : 'Compact'} layout" aria-pressed="${!i}" title="${layout === 'exhibition' ? 'Exhibition' : 'Compact'} layout">${layoutIcon(i ? 4 : 2)}</button>`).join('')}
         </div></div>

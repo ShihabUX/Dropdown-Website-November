@@ -174,3 +174,13 @@
 @media (prefers-reduced-motion: reduce) {
   .wx-dialog, .wx-dialog *, .wx-dialog *::before, .wx-dialog *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Work 2.0 presentation controls */
+.wx-presentations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+.wx-presentations button{display:flex;align-items:center;gap:10px;min-height:66px;border:1px solid #deded8;border-radius:10px;background:#f8f8f4;color:#555b50;padding:12px;text-align:left;font:inherit;font-size:12px;cursor:pointer}
+.wx-presentations svg{width:22px;height:22px;flex-shrink:0}.wx-presentations button[aria-pressed=true]{background:#e8eddc;color:#263b16;border-color:#a5b78a}.wx-presentations button:hover{border-color:#899d69}
+.wx-playback{display:flex;gap:8px;margin-bottom:22px}.wx-playback[hidden]{display:none}.wx-playback button{border:1px solid #cccfc4;background:transparent;border-radius:30px;padding:8px 18px;color:inherit;cursor:pointer;font:inherit;font-size:11px}
+.wx-secondary-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#818677;margin:22px 0 10px}.wx-modes{display:flex;flex-wrap:wrap;gap:5px}.wx-modes button{width:auto;min-height:0;padding:8px 10px;font-size:11px}.wx-insight{background:#eef0e7;padding:18px;border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:20px}.wx-insight small{color:#6c7463}.wx-frame.wx-laptop{border:9px solid #2c302d;border-bottom:24px solid #2c302d;border-radius:14px;box-shadow:0 24px 40px #17251820;margin:20px auto;max-height:calc(100% - 40px)}
+
+.wx-fact-cards{display:grid;gap:8px;margin-top:16px}.wx-fact-cards article{padding:12px;border:1px solid #c3cbbb;border-radius:8px;background:#fff}.wx-fact-cards h4{margin:4px 0;font-size:13px}.wx-fact-cards p{margin:4px 0;font-size:11px}.wx-dialog .wx-modes button{font-size:11px;padding:8px 10px;min-height:38px}.wx-frame[data-device=mobile]{border:7px solid #252a25;border-top:22px solid #252a25;border-bottom:20px solid #252a25;border-radius:26px}
+@media(max-width:800px){.wx-presentations{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}.wx-presentations button{min-height:44px;padding:7px;font-size:10px;gap:5px}.wx-presentations svg{width:15px;height:15px}.wx-playback{margin-bottom:8px}.wx-secondary-label{margin:10px 0 6px}.wx-modes{flex-wrap:nowrap}.wx-frame[data-device=mobile]{border-width:0;border-radius:0}}

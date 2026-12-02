@@ -43,3 +43,9 @@
 .ae-catalog button {display:flex;width:100%;text-align:left;align-items:center}
 .ae-catalog small {display:block}
 @container(max-width:520px){.ae-web{grid-template-columns:1fr}.ae-head strong{font-size:28px}}
+/* The packaging presentation pairs the physical study with campaign photography. */
+.ae-pack{min-height:clamp(300px,48cqw,650px);display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0;background:var(--paper)}
+.ae-pack::before{content:'';align-self:stretch;background:url('/work/art/collection-4.webp') center/cover}
+.ae-pack>.ae-object{transform:scale(1.35);transform-origin:center}
+.ae-poster{height:clamp(320px,55cqw,690px)}
+@container(max-width:580px){.ae-pack{grid-template-columns:1fr;min-height:400px}.ae-pack::before{min-height:200px}.ae-pack>.ae-object{transform:none;padding:20px}.ae-poster{height:420px}}

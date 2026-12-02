@@ -1,0 +1,116 @@
+{
+  "11": {
+    "slug": "meridian",
+    "sourceHash": "3370734fda724c39cd77d2c69c8ff4598b20a768807f0b5b95118d198b1ef41a",
+    "duration": 14,
+    "width": 960,
+    "height": 600,
+    "fps": 30,
+    "poster": "/work/previews/meridian.webp",
+    "webm": {
+      "src": "/work/previews/meridian.webm",
+      "bytes": 390864,
+      "codec": "vp9"
+    },
+    "mp4": {
+      "src": "/work/previews/meridian.mp4",
+      "bytes": 345049,
+      "codec": "h264"
+    }
+  },
+  "01": {
+    "slug": "mono",
+    "sourceHash": "81522b043287403d12880007991257d56a133618bfe5d45176a35339d52d76b3",
+    "duration": 14,
+    "width": 960,
+    "height": 600,
+    "fps": 30,
+    "poster": "/work/previews/mono.webp",
+    "webm": {
+      "src": "/work/previews/mono.webm",
+      "bytes": 305458,
+      "codec": "vp9"
+    },
+    "mp4": {
+      "src": "/work/previews/mono.mp4",
+      "bytes": 430174,
+      "codec": "h264"
+    }
+  },
+  "02": {
+    "slug": "forma",
+    "sourceHash": "c46365a6f0a5968768fd747208d79854da52c511cfa05a9012149f4a452d67af",
+    "duration": 15,
+    "width": 960,
+    "height": 600,
+    "fps": 30,
+    "poster": "/work/previews/forma.webp",
+    "webm": {
+      "src": "/work/previews/forma.webm",
+      "bytes": 404655,
+      "codec": "vp9"
+    },
+    "mp4": {
+      "src": "/work/previews/forma.mp4",
+      "bytes": 657979,
+      "codec": "h264"
+    }
+  },
+  "09": {
+    "slug": "aether",
+    "sourceHash": "1fd70f9efde4db07fbb72f2194bdeb43d50ad9888ef3ed1fe9d7f0628833205b",
+    "duration": 12,
+    "width": 960,
+    "height": 600,
+    "fps": 30,
+    "poster": "/work/previews/aether.webp",
+    "webm": {
+      "src": "/work/previews/aether.webm",
+      "bytes": 156456,
+      "codec": "vp9"
+    },
+    "mp4": {
+      "src": "/work/previews/aether.mp4",
+      "bytes": 191565,
+      "codec": "h264"
+    }
+  },
+  "03": {
+    "slug": "habitat",
+    "sourceHash": "98b31238ee18f8e5909330ed8f1113115a0419e0342968792dcf3a2662d5c428",
+    "duration": 14,
+    "width": 960,
+    "height": 600,
+    "fps": 30,
+    "poster": "/work/previews/habitat.webp",
+    "webm": {
+      "src": "/work/previews/habitat.webm",
+      "bytes": 605990,
+      "codec": "vp9"
+    },
+    "mp4": {
+      "src": "/work/previews/habitat.mp4",
+      "bytes": 769900,
+      "codec": "h264"
+    }
+  },
+  "06": {
+    "slug": "solace",
+    "sourceHash": "cb274498d4c6158fa053122861aabcb685cc562c1d7ad83cb7b4e00bf1ced867",
+    "duration": 12,
+    "width": 960,
+    "height": 600,
+    "fps": 30,
+    "poster": "/work/previews/solace.webp",
+    "webm": {
+      "src": "/work/previews/solace.webm",
+      "bytes": 329642,
+      "codec": "vp9"
+    },
+    "mp4": {
+      "src": "/work/previews/solace.mp4",
+      "bytes": 385751,
+      "codec": "h264"
+    }
+  }
+}

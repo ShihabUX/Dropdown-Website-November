@@ -1,3 +1,4 @@
+import {startGalleryPlayback} from './playback.js';
 import {projects} from './registry.js';
 import {openProject, bindProjectHistory} from './overlay.js';
 
@@ -58,3 +59,5 @@ const reveal = new IntersectionObserver(records=>{
   }
 },{threshold:0.1});
 entries.forEach(el=>reveal.observe(el));
+
+startGalleryPlayback();

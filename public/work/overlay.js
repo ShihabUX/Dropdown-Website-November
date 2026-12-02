@@ -1,3 +1,7 @@
+import {createFactPresentation} from './fact-presentation.js';
+import {mountExperience} from './experience.js';
+import {createChoreography} from './choreography.js';
+import {presentationModes} from './motion-config.js';
 const projectStates = new Map();
 const devices = ['Desktop', 'Tablet', 'Mobile'];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -27,6 +31,8 @@ let scrollPosition;
 let dialog;
 let ui;
 let controller;
+let choreography;
+let presentation = "Preview";
 let device = 'Desktop';
 let activeMode;
 let version = 0;
@@ -64,7 +70,7 @@ function makeShell() {
           <div class="wx-panel-heading">
             <h3>Explore</h3><button class="wx-expand" type="button" aria-controls="wx-more" aria-expanded="false">${icon('details')} Details</button>
           </div>
-          <div class="wx-modes" role="group" aria-label="Experience modes"></div>
+          <div class="wx-presentations" role="group" aria-label="Presentation modes"></div><div class="wx-playback"><button type="button" data-play>Pause</button><button type="button" data-replay>Replay</button></div><div class="wx-insight" hidden></div><p class="wx-secondary-label">Interactive views</p><div class="wx-modes" role="group" aria-label="Experience modes"></div>
           <div class="wx-more" id="wx-more">
             <dl class="wx-facts"><dt>Capabilities</dt><dd class="wx-caps"></dd><dt>Built with</dt><dd class="wx-tech"></dd></dl>
             <button type="button" class="wx-reset">${icon('reset')} Reset experience</button>
@@ -95,8 +101,15 @@ function makeShell() {
     ui.devices.append(button);
   }
   ui.close.addEventListener('click', requestClose);
+  dialog.querySelector('.wx-presentations').addEventListener('click', event => {
+    const button=event.target.closest('[data-presentation]');
+    if(button) selectPresentation(button.dataset.presentation);
+  });
+  dialog.querySelector('[data-play]').addEventListener('click',()=>{if(choreography?.playing)choreography.pause();else choreography?.play();});
+  dialog.querySelector('[data-replay]').addEventListener('click',()=>choreography?.replay());
   ui.reset.addEventListener('click', () => {
     if (!controller) return;
+    selectPresentation('Explore');
     controller.reset();
     setDevice('Desktop');
     setMode(current.experience_modes[0]);
@@ -110,11 +123,11 @@ function makeShell() {
   });
   ui.devices.addEventListener('click', event => {
     const target = event.target.closest('[data-device]');
-    if (target) setDevice(target.dataset.device);
+    if (target) {choreography?.pause();setDevice(target.dataset.device);}
   });
   ui.modes.addEventListener('click', event => {
     const target = event.target.closest('[data-mode]');
-    if (target) setMode(target.dataset.mode);
+    if (target) { choreography?.destroy(); choreography=null; selectPresentation('Explore'); setMode(target.dataset.mode); }
   });
   dialog.querySelector('.wx-navigation').addEventListener('click', event => {
     const target = event.target.closest('[data-step]');
@@ -173,6 +186,28 @@ function setMode(mode) {
   }
   controller?.setMode(mode);
   ui.demo.scrollTop = 0;
+}
+
+
+function selectPresentation(label) {
+  presentation=label;
+  choreography?.destroy();choreography=null;
+  for(const button of dialog.querySelectorAll('[data-presentation]'))button.setAttribute('aria-pressed',String(button.dataset.presentation===label));
+  const insight=dialog.querySelector('.wx-insight');
+  insight.hidden=!['Performance','SEO'].includes(label);
+  ui.frame.classList.toggle('wx-laptop',label==='Laptop');
+  setDevice(label==='Mobile'?'Mobile':'Desktop');
+  const automatic=['Preview','Laptop','Mobile'].includes(label);
+  const factMode=['Performance','SEO'].includes(label);
+  dialog.querySelector('.wx-playback').hidden=!(automatic||factMode);
+  if(!controller)return;
+  setMode(current.experience_modes.includes(label)?label:current.experience_modes[0]);
+  if(label==='Mobile')setDevice('Mobile');
+  if(factMode)choreography=createFactPresentation(insight,label,playing=>{dialog.querySelector('[data-play]').textContent=playing?'Pause':'Play';});
+  if(automatic) choreography=createChoreography({root:ui.demo,project:current,duration:label==='Laptop'?16:label==='Mobile'?15:undefined,scrollOnly:label==='Laptop'||label==='Mobile',setMode:mode=>{
+    setMode(label==='Mobile'&&current.experience_modes.includes('Mobile')?'Mobile':mode);
+    if(label==='Mobile')setDevice('Mobile');
+  },reset:()=>{},onState:playing=>{dialog.querySelector('[data-play]').textContent=playing?'Pause':'Play';}});
 }
 
 function lockScroll() {
@@ -240,6 +275,7 @@ function populate(project) {
     button.textContent = label;
     return button;
   }));
+  dialog.querySelector('.wx-presentations').innerHTML=presentationModes(project).map((label,i)=>`<button type="button" data-presentation="${label}" aria-pressed="false">${icon(['desktop','tablet','mobile','arrow','reset','details'][i])}<span>${label}</span></button>`).join('');
   ui.side.scrollTop = 0;
   ui.side.classList.remove('wx-expanded');
   ui.expand.setAttribute('aria-expanded', 'false');
@@ -247,6 +283,7 @@ function populate(project) {
 
 async function show(project, direction = 0) {
   const id = ++version;
+  choreography?.destroy(); choreography=null;
   controller?.destroy();
   controller = null;
   current = project;
@@ -262,12 +299,16 @@ async function show(project, direction = 0) {
     ui.stage.animate?.([{opacity: .4, transform: `translateX(${direction * 12}px)`}, {opacity: 1, transform: 'none'}], {duration: 320, easing});
   }
   try {
-    const {mount} = await import('./demos/' + project.id + '.js');
+    await import('./demos/' + project.id + '.js');
+    const mount = mountExperience;
     if (id !== version || dismissing) return;
     if (!projectStates.has(project.id)) projectStates.set(project.id, {});
     ui.demo.replaceChildren();
-    controller = mount(ui.demo, {project, state: projectStates.get(project.id), announce, setMode});
+    const mounted = await mount(ui.demo, {project, state: projectStates.get(project.id), announce, setMode});
+    if(id !== version || dismissing){mounted.destroy();return;}
+    controller=mounted;
     setMode(activeMode);
+    selectPresentation('Preview');
     ui.reset.disabled = false;
     announce(project.title + ', ' + activeMode + '.');
   } catch (error) {
@@ -305,6 +346,7 @@ async function close() {
   if (!dialog?.open || dismissing) return;
   dismissing = true;
   const id = ++version;
+  choreography?.destroy(); choreography=null;
   controller?.destroy();
   controller = null;
   const animation = transition(false, returnFocus);

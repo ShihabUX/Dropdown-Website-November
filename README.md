@@ -188,3 +188,40 @@ Reduced motion, data-saving mode and disabled JavaScript use the still without r
 Assets: `public/assets/atmosphere-desktop.gif`, `atmosphere-mobile.gif`, and `atmosphere-still.webp`. To regenerate from the original generated plate, use `python scripts/render-atmosphere.py /path/to/generated-plate.png` with ffmpeg installed. This is an optional asset-encoding command, not a site build command.
 
 Run `scripts/test-background.cjs` with the documented Playwright environment variables to check 390/768/1440px, finite playback, scroll depth, reduced motion, image fallback, data saving and no-JavaScript behavior.
+
+### Work 2.0 living gallery
+
+`/work` uses six generated website/brand recordings and six lightweight live interface previews. The gallery never mounts all twelve applications. Visible cards play together; offscreen cards, hidden tabs and cards behind the project dialog pause. Reduced motion and data saving show still previews. A visitor can pause all previews with the toolbar control.
+
+Project presentations use real responsive demo content. Preview, Laptop and Mobile support pause/replay, manual interruption and a seven-second idle resume that waits while a form field is focused. Explore and the original interactive view chips retain the business demos. Performance and SEO describe implemented Work-page features; they do not claim audit scores or rankings.
+
+To regenerate recordings, start `node scripts/dev-server.cjs`, then in a second terminal run:
+
+```sh
+export PLAYWRIGHT_MODULE=/opt/codex/cua_node/lib/node_modules/playwright
+export CHROMIUM_PATH=/usr/bin/chromium
+node scripts/record-work-previews.mjs
+node scripts/render-work.mjs
+```
+
+The path above is for this Cloud environment. Elsewhere, point `PLAYWRIGHT_MODULE` to an installed Playwright package and `CHROMIUM_PATH` to Chromium. FFmpeg with libvpx-vp9/libx264 and ffprobe must be available on PATH. No runtime dependency or paid API is required. `TEST_URL` overrides the default `http://127.0.0.1:8090` capture/test server.
+
+Regenerate one project independently:
+
+```sh
+node scripts/record-work-previews.mjs --project=forma --force
+node scripts/render-work.mjs
+```
+
+Captures render at 1440 × 900 and sample the shared timeline at 30 fps. FFmpeg produces silent 960 × 600 VP9 WebM, H.264/yuv420p fast-start MP4 and a WebP poster. The generator validates dimensions, duration and absence of audio with ffprobe, records codecs/file sizes/source fingerprints in `public/work/previews/manifest.json`, and skips matching fingerprints. Raw frames are temporary and are removed automatically. Commit generated assets alongside their source changes when publishing.
+
+Verification:
+
+```sh
+node scripts/test-work.cjs
+node scripts/test-work-motion.cjs
+node scripts/test-work-lifecycle.cjs
+node --test scripts/test-inquiry-api.cjs
+```
+
+Use the environment variables above for the browser suites. Vercel still serves `public` directly; there is no package installation or bundle build step. See `WORK-2-REPORT.md` for the implementation, asset inventory and actual validation results.
