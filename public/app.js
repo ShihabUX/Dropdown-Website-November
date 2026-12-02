@@ -20,23 +20,22 @@ list.addEventListener('click', event => {
   const link = event.target.closest('.choose');
   if (link) document.querySelector('#inquiry-service').value = link.closest('.service').querySelector('h3').textContent;
 });
-function revealHash() {
-  const id = location.hash.slice(1);
+function openService(id, { behavior = 'auto' } = {}) {
   const details = document.getElementById(id);
-  if (!details?.classList.contains('service')) return;
+  if (!details?.classList.contains('service')) return false;
   // Instant filtering/opening avoids competing layout and anchor animations.
   filterServices('all', true);
   if (window.SiteMotion) SiteMotion.open(details);
   else details.open = true;
-  requestAnimationFrame(() => details.scrollIntoView({ block: 'start' }));
+  requestAnimationFrame(() => details.scrollIntoView({ behavior, block: 'start' }));
+  return true;
+}
+window.SiteServices = { openService };
+function revealHash() {
+  openService(location.hash.slice(1));
 }
 addEventListener('hashchange', revealHash);
 addEventListener('popstate', revealHash);
-// Clicking the same deep link again must reveal it even if the filter changed.
-document.addEventListener('click', event => {
-  const link = event.target.closest('a[href^="#service-"]');
-  if (link && link.hash === location.hash) revealHash();
-});
 revealHash();
 
 const inquiryForm = document.querySelector('#inquiry-form');

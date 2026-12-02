@@ -74,14 +74,17 @@ window.createMotionScenes = ({ animate, enter, tokens, preference }) => {
   if(room){
     const pins=[...room.querySelectorAll('.lb-pin')];
     const notes=[...room.querySelectorAll('.lb-note')];
-    function markNote(){
-      const index=notes.findIndex(note=>'#'+note.id===location.hash);
+    let selectedId = location.hash.slice(1);
+    function markNote(targetId = selectedId){
+      if (targetId) selectedId = targetId;
+      const index=notes.findIndex(note=>note.id===selectedId);
       const active=index<0?1:index;
       pins.forEach((pin,i)=>{pin.classList.toggle('is-active',i===active);if(i===active)pin.setAttribute('aria-current','location');else pin.removeAttribute('aria-current');});
       notes.forEach((note,i)=>note.classList.toggle('is-active',i===active));
     }
+    window.SiteQuestionRoom = { selectNote: id => markNote(id) };
     // Real anchors preserve keyboard navigation, browser history and no-JS access.
-    addEventListener('hashchange',markNote);
+    addEventListener('hashchange',()=>markNote(location.hash.slice(1)));
     markNote();
     once(room.querySelector('h2'),()=>enter(room.querySelector('h2'),0,12));
     once(room.querySelector('.lb-art'),()=>animate(room.querySelector('.lb-art'),[{opacity:.55,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:750}));
@@ -104,7 +107,7 @@ window.createMotionScenes = ({ animate, enter, tokens, preference }) => {
   once(document.querySelector('footer'),()=>[...document.querySelector('footer').children].forEach((el,i)=>enter(el,i*40,10)));
 
   function hero() {
-    if (location.hash || scrollY>100) return;
+    if (location.hash || window.__navScrollPending || scrollY>100) return;
     const header=document.querySelector('header');
     enter(header.querySelector('.wordmark'),0,6);
     header.querySelectorAll('nav a').forEach((el,i)=>enter(el,50+i*55,6));

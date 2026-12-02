@@ -46,7 +46,7 @@
   }
   sync();
   // One prompt entrance; native anchors/back navigation never replay it.
-  if(!location.hash&&scrollY<100){
+  if(!location.hash&&!window.__navScrollPending&&scrollY<100){
     enter(root.querySelector('.hs-eyebrow'),20,8,520);
     root.querySelectorAll('.hs-title-line').forEach((line,index)=>enter(line,80+index*90,18,760));
     enter(root.querySelector('.hs-description'),230,12,650);

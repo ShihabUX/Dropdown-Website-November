@@ -10,7 +10,6 @@ function siteChrome(tag) {
   const fragment = home.match(new RegExp(`<${tag}\\b[^>]*>[\\s\\S]*?</${tag}>`))[0];
   return fragment.replaceAll('src="assets/', 'src="/assets/')
     .replaceAll('href="#', 'href="/#')
-    .replace(/class="back-top" href="\/#"/, 'class="back-top" href="#top"')
     .replaceAll('href="/works"', 'href="/works" aria-current="page"');
 }
 
@@ -66,6 +65,6 @@ const output = `<!doctype html>
     <div id="work-empty" hidden>No projects in this selection. <button type="button">Show all works</button></div>
     <section class="work-end"><div><h2>Your business could be next.</h2><p>Tell us what needs to work better. We’ll build around it.</p></div><a href="/#brief">Let’s talk <span aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></section>
   </main>${siteChrome('footer')}
-</div><script src="/mobile-nav.js" defer></script><script type="module" src="/works/gallery.js"></script></body></html>
+</div><script src="/navigation.js" defer></script><script src="/mobile-nav.js" defer></script><script type="module" src="/works/gallery.js"></script></body></html>
 `;
 await writeFile(new URL('../public/works/index.html', import.meta.url), output);

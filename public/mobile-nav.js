@@ -299,24 +299,9 @@
     });
   }
 
-  function scrollToAnchor(url) {
-    const hash = url.hash;
-    const isHomeAnchor = !hash || hash === '#' || hash === '#top';
-    const target = !isHomeAnchor ? document.getElementById(hash.slice(1)) : null;
-    if (isHomeAnchor) {
-      if (location.hash) history.pushState(null, '', location.pathname);
-      window.scrollTo({ top: 0, left: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-      return;
-    }
-    if (target) {
-      if (location.hash !== hash) {
-        history.pushState(null, '', hash);
-        window.dispatchEvent(new HashChangeEvent('hashchange'));
-      }
-      target.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
-      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-      target.focus({ preventScroll: true });
-    }
+  function handleLinkNavigation(rawHref) {
+    if (window.SiteNavigation?.navigateTo(rawHref)) return;
+    location.assign(rawHref);
   }
 
   toggle.addEventListener('click', () => {
@@ -331,22 +316,29 @@
       return;
     }
 
+    const rawHref = link.getAttribute('href');
+    if (!rawHref) return;
+
     let url;
     try {
-      url = new URL(link.getAttribute('href'), location.href);
+      url = new URL(rawHref, location.href);
     } catch {
       return;
     }
 
     const sameOrigin = url.origin === location.origin;
-    const samePath = url.pathname === location.pathname ||
-      (url.pathname === '/' && location.pathname === '/index.html');
+    const norm = p => (p === '/index.html' ? '/' : p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p || '/');
+    const samePath = norm(url.pathname) === norm(location.pathname);
 
     if (sameOrigin && samePath) {
       event.preventDefault();
       close({ restoreFocus: false, restoreScroll: true }).then(() => {
-        scrollToAnchor(url);
+        handleLinkNavigation(rawHref);
       });
+    } else if (sameOrigin && norm(url.pathname) === '/' && url.hash && url.hash !== '#' && url.hash !== '#top') {
+      event.preventDefault();
+      finalizeClose({ restoreFocus: false, restoreScroll: false });
+      handleLinkNavigation(rawHref);
     } else {
       finalizeClose({ restoreFocus: false, restoreScroll: false });
     }

@@ -24,7 +24,7 @@
 .footer-links a,.footer-socials a,.back-top { min-height:44px; display:inline-flex; align-items:center; gap:8px; }
 .footer-links a,.footer-socials a { transition:color var(--motion-feedback) var(--ease-entrance); }
 .footer-socials .arrow-icon { width:16px; height:16px; }
-.back-top { gap:12px; font-size:12px; color:#bbb; }
+.back-top { gap:12px; font-size:12px; color:#bbb; background:transparent; border:0; padding:0; }
 .site-footer .arrow-icon { flex:none; transition:transform var(--motion-feedback) var(--ease-entrance); }
 @media(max-width:720px){
  .work-shell .site-footer {grid-template-columns:1fr;gap:30px}
