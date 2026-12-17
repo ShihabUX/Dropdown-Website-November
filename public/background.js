@@ -23,7 +23,7 @@
     if (!frame && !document.hidden) frame = requestAnimationFrame(update);
   }
   function sync() {
-    if (preference.matches || document.hidden || connection?.saveData) {
+    if (document.documentElement.dataset.theme === 'dark' || preference.matches || document.hidden || connection?.saveData) {
       settle();
       scene.style.transform = 'none';
       cancelAnimationFrame(frame); frame = 0;
@@ -39,6 +39,7 @@
     }
     schedule();
   }
+  new MutationObserver(sync).observe(document.documentElement, {attributes:true,attributeFilter:['data-theme']});
   preference.addEventListener('change', sync);
   compact.addEventListener('change', () => { settle(); schedule(); });
   connection?.addEventListener?.('change', sync);

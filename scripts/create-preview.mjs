@@ -4,6 +4,11 @@ import { dirname, resolve } from 'node:path';
 const root = new URL('../public/', import.meta.url);
 const output = resolve(process.argv[2] || '/tmp/dropdown-preview.html');
 let html = readFileSync(new URL('index.html', root), 'utf8');
+html = html.replace('<script src="/theme.js"></script><link rel="stylesheet" href="/studio.css">', () => {
+  const css = readFileSync(new URL('studio.css', root), 'utf8').replace(/url\(\/(assets\/[^)]+\.svg)\)/g,
+    (_, file) => `url(data:image/svg+xml;base64,${readFileSync(new URL(file, root)).toString('base64')})`);
+  return `<script>${readFileSync(new URL('theme.js', root), 'utf8')}</script><style>${css}</style>`;
+});
 html = html.replace('<link rel="stylesheet" href="style.css">', () => `<style>${readFileSync(new URL('style.css', root), 'utf8')}</style>`);
 html = html.replace('<link rel="stylesheet" href="mobile-nav.css">', () => `<style>${readFileSync(new URL('mobile-nav.css', root), 'utf8')}</style>`);
 html = html.replace('<link rel="stylesheet" href="hero.css">', () => {

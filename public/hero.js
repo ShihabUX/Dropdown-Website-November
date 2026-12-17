@@ -8,7 +8,7 @@
   const entrances=new Set();
   let visible=typeof IntersectionObserver!=='function', frame=0, targetX=0, targetY=0, x=0, y=0;
   function settlePointer(){
-    cancelAnimationFrame(frame);frame=0;targetX=targetY=x=y=0;preview.style.removeProperty('transform');
+    root.querySelector('.hs-atmosphere').style.translate='';cancelAnimationFrame(frame);frame=0;targetX=targetY=x=y=0;preview.style.removeProperty('transform');
   }
   function sync(){
     root.classList.toggle('hs-motion',!reduced.matches);
@@ -21,7 +21,10 @@
   function enter(element,delay,distance=16,duration=720){
     if(!element||reduced.matches||document.hidden||typeof element.animate!=='function')return;
     try{
-      const animation=element.animate([{opacity:.25,transform:`translate3d(0,${distance}px,0)`},{opacity:1,transform:'translate3d(0,0,0)'}],{duration,delay,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+      const frames = element.matches('.hs-title-line')
+        ? [{clipPath:'inset(0 0 100%)',transform:'translateY(36%)'}, {clipPath:'inset(0 0 -15%)',transform:'none'}]
+        : [{opacity:.25,transform:`translate3d(0,${distance}px,0)`},{opacity:1,transform:'translate3d(0,0,0)'}];
+      const animation=element.animate(frames,{duration,delay,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
       entrances.add(animation);animation.finished.then(()=>entrances.delete(animation),()=>entrances.delete(animation));
     }catch{/* Content is visible without enhancement. */}
   }
@@ -29,6 +32,7 @@
     frame=0;
     if(!pointer.matches||reduced.matches||!visible||document.hidden){settlePointer();return;}
     x+=(targetX-x)*.12;y+=(targetY-y)*.12;
+    root.querySelector('.hs-atmosphere').style.translate = `${x*8}px ${y*8}px`;
     preview.style.transform=`translate3d(${x}px,${y}px,0) rotateX(${-y*.15}deg) rotateY(${x*.12}deg)`;
     if(Math.abs(x-targetX)+Math.abs(y-targetY)>.025)frame=requestAnimationFrame(move);
   }

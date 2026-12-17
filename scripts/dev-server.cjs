@@ -28,7 +28,13 @@ http.createServer(async (req,res)=>{
  catch {res.writeHead(400);res.end();return;}
  if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
  fs.readFile(file,(error,bytes)=>{
-  if(error){res.writeHead(404);res.end('Not found');return;}
+  if(error){
+   if(req.headers.accept?.includes('text/html')){
+    res.writeHead(404,{'Content-Type':types['.html']});
+    res.end(fs.readFileSync(path.join(root,'404.html')));
+   }else{res.writeHead(404);res.end('Not found');}
+   return;
+  }
   if(req.headers.range&&/\.(mp4|webm)$/.test(file)){
    const match=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range);
    if(!match){res.writeHead(416,{'Content-Range':`bytes */${bytes.length}`});res.end();return;}

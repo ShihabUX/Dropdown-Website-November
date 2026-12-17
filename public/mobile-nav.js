@@ -21,7 +21,7 @@
   }));
   const isWorksPage = location.pathname.startsWith('/works');
   const navItems = [
-    { label: 'Home', href: homeLink, current: !isWorksPage },
+    { label: 'Home', href: homeLink, current: !isWorksPage && !!document.querySelector('.hero-studio') },
     ...desktopLinks.map(item => ({
       ...item,
       current: item.current || (isWorksPage && item.href === '/works')
@@ -191,6 +191,18 @@
     returnFocusTo = document.activeElement instanceof HTMLElement && document.activeElement !== document.body
       ? document.activeElement
       : toggle;
+    const links = [...overlay.querySelectorAll('.mobile-nav-link')];
+    const section = links.slice(1).find(link => {
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return false;
+      const bounds = target.getBoundingClientRect();
+      return bounds.top <= innerHeight * .4 && bounds.bottom > innerHeight * .4;
+    });
+    links.forEach((link, index) => {
+      if (section ? link === section : navItems[index].current)
+        link.setAttribute('aria-current', section ? 'location' : 'page');
+      else link.removeAttribute('aria-current');
+    });
     lockScroll();
     isOpen = true;
     overlay.hidden = false;
@@ -355,7 +367,7 @@
     if (event.key === 'Tab') {
       const overlayFocusables = [...overlay.querySelectorAll('a[href], button:not(:disabled)')]
         .filter(el => el.getClientRects().length > 0);
-      const focusables = [toggle, ...overlayFocusables];
+      const focusables = [header.querySelector('.theme-switch'), toggle, ...overlayFocusables];
       if (!focusables.length) return;
       const first = focusables[0];
       const last = focusables[focusables.length - 1];

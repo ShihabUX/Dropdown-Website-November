@@ -225,3 +225,9 @@ node --test scripts/test-inquiry-api.cjs
 ```
 
 Use the environment variables above for the browser suites. Vercel still serves `public` directly; there is no package installation or bundle build step. See `WORK-2-REPORT.md` for the implementation, asset inventory and actual validation results.
+
+## Themes and motion
+
+Load `/theme.js` synchronously in the head before `/studio.css` on new pages. The script uses the system colour scheme until the visitor chooses a mode. Clear the `dropdown-theme` local storage key to follow the system again. Use the canvas, surface, text, secondary, rule and accent CSS variables in studio.css for new site components. Project artwork and demos have their own palettes.
+
+Run `node scripts/render-work.mjs` after editing the homepage header or footer to refresh Works and the missing-page document. Service illustrations live in `scripts/render-services.mjs`. Run `node scripts/test-theme.cjs` against the local server with Playwright available, using the same TEST_URL, PLAYWRIGHT_MODULE and CHROMIUM_PATH settings as the other browser tests.

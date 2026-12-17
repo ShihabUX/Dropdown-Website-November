@@ -87,7 +87,7 @@
 .hero-studio.hs-motion .hs-cell{animation:hs-cell-breathe 9s cubic-bezier(.45,0,.55,1) infinite}.hero-studio.hs-motion .hs-cell-two{animation-delay:-4s}.hero-studio.hs-motion .hs-cell-three{animation-delay:-7s}
 .hero-studio.hs-motion .hs-preview-float{animation:hs-float 10s cubic-bezier(.45,0,.55,1) infinite}
 .hero-studio.hs-motion .hs-connector>span{animation:hs-signal 3.6s var(--hs-ease) infinite}.hero-studio.hs-motion .hs-connector-two>span{animation-delay:1.8s}
-.hero-studio.hs-motion:not(.hs-running) *{animation-play-state:paused}
+.hero-studio.hs-motion:not(.hs-running) *{animation-play-state:paused!important}
 @media(hover:hover) and (pointer:fine){.hero-studio .hs-button:hover::before{transform:translateX(0)}.hero-studio .hs-button:hover{border-color:var(--hs-ink);box-shadow:0 5px 14px -10px #11111170}.hero-studio .hs-button-primary:hover svg{transform:translate(3px,-3px)}.hero-studio .hs-button-secondary:hover svg{transform:translateX(4px)}}
 @media(max-width:1100px){
  .hero.hero-studio{padding-top:56px}.hero-studio .hs-workspace-top{padding:14px 16px;gap:16px}.hero-studio .hs-studio-name>span{display:none}.hero-studio .hs-stages>span{padding:6px 12px}.hero-studio .hs-workspace-mark{display:none}.hero-studio .hs-panels{gap:8px;padding:12px}.hero-studio .hs-panel{padding:14px 12px 12px}.hero-studio .hs-panel-heading{gap:8px}.hero-studio .hs-panel-icon{width:30px;height:30px}.hero.hero-studio .hs-panel h2{font-size:15px}.hero-studio .hs-panel-heading p{font-size:10px}.hero-studio .hs-panel-note{font-size:8px}.hero-studio .hs-campaign{gap:8px}.hero-studio .hs-campaign-plan{font-size:8px}.hero-studio .hs-workspace-body{grid-template-columns:44px minmax(0,1fr)}.hero-studio .hs-side-rail>span{width:30px;height:30px}

@@ -41,7 +41,7 @@ const output = `<!doctype html>
   <meta property="og:description" content="${description}"><meta property="og:url" content="https://www.dropdowndigital.com/works">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/works/gallery.css"><link rel="stylesheet" href="/works/covers.css"><link rel="stylesheet" href="/works/overlay.css"><link rel="stylesheet" href="/works/experience.css"><link rel="stylesheet" href="/works/previews.css"><link rel="stylesheet" href="/mobile-nav.css">
-</head><body id="top"><div class="work-shell">
+<script src="/theme.js"></script><link rel="stylesheet" href="/studio.css"></head><body id="top"><div class="work-shell">
   <a class="skip" href="#work-gallery">Skip to projects</a>${siteChrome('header')}
   <main class="work-main">
     <section class="work-intro" aria-labelledby="work-title">
@@ -68,3 +68,24 @@ const output = `<!doctype html>
 </div><script src="/navigation.js" defer></script><script src="/mobile-nav.js" defer></script><script type="module" src="/works/gallery.js"></script></body></html>
 `;
 await writeFile(new URL('../public/works/index.html', import.meta.url), output);
+
+// Vercel serves this document for missing paths, including nested URLs.
+const missing = `<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Page not found — Dropdown Digital</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/works/gallery.css"><link rel="stylesheet" href="/mobile-nav.css">
+<script src="/theme.js"></script><link rel="stylesheet" href="/studio.css">
+</head><body id="top"><div class="work-shell">
+${siteChrome('header').replace(' aria-current="page"', '')}
+<main class="work-main">
+  <section class="work-intro">
+    <p class="work-eyebrow"><span aria-hidden="true"></span>404 / Page not found</p>
+    <h1>We can’t find that page.</h1>
+    <div class="work-end"><a href="/">Back to home ↗</a><a href="/works">Explore our work ↗</a></div>
+  </section>
+</main>${siteChrome('footer')}
+</div><script src="/navigation.js" defer></script><script src="/mobile-nav.js" defer></script>
+</body></html>`;
+await writeFile(new URL('../public/404.html', import.meta.url), missing);
