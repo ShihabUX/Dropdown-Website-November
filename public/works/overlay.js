@@ -2,6 +2,7 @@ import {createFactPresentation} from './fact-presentation.js';
 import {mountExperience} from './experience.js';
 import {createChoreography} from './choreography.js';
 import {presentationModes} from './motion-config.js';
+const galleryTitle = document.title;
 const projectStates = new Map();
 const devices = ['Desktop', 'Tablet', 'Mobile'];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -266,6 +267,10 @@ function populate(project) {
   ui.category.textContent = project.industry;
   ui.description.textContent = project.description || project.business_problem;
   ui.ctaLabel.textContent = project.cta;
+  ui.ctaLabel.parentElement.href = '/?example='+project.slug+'#brief';
+  dialog.dataset.projectSlug = project.slug;
+  document.title = project.title+' — '+project.industry+' | Dropdown Digital Works';
+  window.studioEvent?.('view_project',{project:project.slug});
   ui.caps.textContent = (project.capabilities || project.categories).join(' · ');
   ui.tech.textContent = project.technology || 'HTML, CSS and JavaScript';
   ui.modes.replaceChildren(...project.experience_modes.map(label => {
@@ -352,6 +357,7 @@ async function close() {
   const animation = transition(false, returnFocus);
   await animation?.finished.catch(() => {});
   if (id !== version) return;
+  document.title = galleryTitle;
   dialog.close();
   unlockScroll();
   returnFocus?.focus({preventScroll: true});

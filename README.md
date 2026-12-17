@@ -58,7 +58,7 @@ The gallery order, project descriptions, categories and modes live in
 `public/works/registry.js`. Cover compositions live in `public/works/covers.js`;
 the numbered modules in `public/works/demos/` implement their respective experiences.
 After editing the registry, covers, or shared header/footer markup, run
-`node scripts/render-work.mjs` and include the refreshed `public/works/index.html`.
+`node scripts/render-site.mjs` and include the refreshed `public/works/index.html`.
 Run `node scripts/test-work.cjs` against the local server with the Playwright
 and Chromium settings described below. No install or production build is required.
 
@@ -179,13 +179,13 @@ Verified business details and authentic owner reviews have been requested. The p
 
 ### Architectural animated background
 
-`public/background.js` selects a desktop or mobile GIF of the generated black/white/lime architectural plate. The animation is a gentle camera drift over a 3D-style render, not a real-time 3D scene. It plays once for about 4.8 seconds, then switches to the matching WebP still. A maximum 24px desktop / 10px mobile scroll-linked translation continues the sense of depth without a perpetual animation loop.
+`public/background.js` selects a desktop or mobile animated WebP of the generated black/white/lime architectural plate. The animation is a gentle camera drift over a 3D-style render, not a real-time 3D scene. It plays once for about 4.8 seconds, then switches to the matching WebP still. A maximum 24px desktop / 10px mobile scroll-linked translation continues the sense of depth without a perpetual animation loop.
 
-The fixed decorative layer sits behind the content, ignores pointer input and is hidden from assistive technology. Low opacity and a central white veil preserve legibility. The mobile GIF is approximately 580 KiB; the desktop GIF is approximately 2.52 MiB. No runtime library or Vercel setting changed.
+The fixed decorative layer sits behind the content, ignores pointer input and is hidden from assistive technology. Low opacity and a central white veil preserve legibility. The mobile WebP is approximately 57 KiB and the desktop WebP is approximately 120 KiB. No runtime library or Vercel setting changed.
 
-Reduced motion, data-saving mode and disabled JavaScript use the still without requesting a GIF. Switching to reduced motion or hiding the tab stops playback. An unavailable GIF falls back to the still.
+Reduced motion, data-saving mode and disabled JavaScript use the still without requesting an animation. Switching to reduced motion or hiding the tab stops playback. An unavailable animation falls back to the still.
 
-Assets: `public/assets/atmosphere-desktop.gif`, `atmosphere-mobile.gif`, and `atmosphere-still.webp`. To regenerate from the original generated plate, use `python scripts/render-atmosphere.py /path/to/generated-plate.png` with ffmpeg installed. This is an optional asset-encoding command, not a site build command.
+Assets: `public/assets/atmosphere-desktop.webp`, `atmosphere-mobile.webp`, and `atmosphere-still.webp`. To regenerate from the original generated plate, use `python scripts/render-atmosphere.py /path/to/generated-plate.png` with ffmpeg installed. This is an optional asset-encoding command, not a site build command.
 
 Run `scripts/test-background.cjs` with the documented Playwright environment variables to check 390/768/1440px, finite playback, scroll depth, reduced motion, image fallback, data saving and no-JavaScript behavior.
 
@@ -201,7 +201,7 @@ To regenerate recordings, start `node scripts/dev-server.cjs`, then in a second 
 export PLAYWRIGHT_MODULE=/opt/codex/cua_node/lib/node_modules/playwright
 export CHROMIUM_PATH=/usr/bin/chromium
 node scripts/record-work-previews.mjs
-node scripts/render-work.mjs
+node scripts/render-site.mjs
 ```
 
 The path above is for this Cloud environment. Elsewhere, point `PLAYWRIGHT_MODULE` to an installed Playwright package and `CHROMIUM_PATH` to Chromium. FFmpeg with libvpx-vp9/libx264 and ffprobe must be available on PATH. No runtime dependency or paid API is required. `TEST_URL` overrides the default `http://127.0.0.1:8090` capture/test server.
@@ -210,7 +210,7 @@ Regenerate one project independently:
 
 ```sh
 node scripts/record-work-previews.mjs --project=forma --force
-node scripts/render-work.mjs
+node scripts/render-site.mjs
 ```
 
 Captures render at 1440 × 900 and sample the shared timeline at 30 fps. FFmpeg produces silent 960 × 600 VP9 WebM, H.264/yuv420p fast-start MP4 and a WebP poster. The generator validates dimensions, duration and absence of audio with ffprobe, records codecs/file sizes/source fingerprints in `public/works/previews/manifest.json`, and skips matching fingerprints. Raw frames are temporary and are removed automatically. Commit generated assets alongside their source changes when publishing.
@@ -230,4 +230,14 @@ Use the environment variables above for the browser suites. Vercel still serves 
 
 Load `/theme.js` synchronously in the head before `/studio.css` on new pages. The script uses the system colour scheme until the visitor chooses a mode. Clear the `dropdown-theme` local storage key to follow the system again. Use the canvas, surface, text, secondary, rule and accent CSS variables in studio.css for new site components. Project artwork and demos have their own palettes.
 
-Run `node scripts/render-work.mjs` after editing the homepage header or footer to refresh Works and the missing-page document. Service illustrations live in `scripts/render-services.mjs`. Run `node scripts/test-theme.cjs` against the local server with Playwright available, using the same TEST_URL, PLAYWRIGHT_MODULE and CHROMIUM_PATH settings as the other browser tests.
+Run `node scripts/render-site.mjs` after editing the homepage header or footer to refresh Works and the missing-page document. Service illustrations live in `scripts/render-services.mjs`. Run `node scripts/test-theme.cjs` against the local server with Playwright available, using the same TEST_URL, PLAYWRIGHT_MODULE and CHROMIUM_PATH settings as the other browser tests.
+
+## Publishing static routes
+
+Run `node scripts/render-site.mjs` after changing content. This refreshes the homepage fragments, Works, 404, service and partnership pages, robots.txt and sitemap.xml. Commit the generated public files with their sources. Vercel serves them directly. Local testing uses `node scripts/dev-server.cjs` and `node scripts/test-journey.cjs`.
+
+- Edit service page copy in `scripts/offerings.mjs` and diagrams in `scripts/diagrams.mjs`. Prices and commercial terms come from `public/services.json`.
+- Shared route metadata and public business details live in `scripts/seo.mjs`. The generator embeds project mappings in the homepage. Use `/?example=sync#brief` or `/?service=agency-partnership#brief` to pass context.
+- The Google Sheet keeps its eight columns. Optional project, source and campaign data are appended to project goals. The ID column allows retry checks. Simultaneous retries reaching separate server instances can race because Sheets does not provide atomic unique inserts.
+- `lib/inquiry-notification.cjs` prepares a server-only message. It has no live transport. Do not enable notification delivery without an authorized sender and a provider acceptance check. No mail credentials belong in public files.
+- `public/events.js` loads Vercel Web Analytics and the existing Meta Pixel only on the official domains. The optional server-side Meta conversion uses the submission event ID, without contact or business fields. No Google Analytics integration was added.

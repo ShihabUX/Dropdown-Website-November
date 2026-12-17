@@ -4,11 +4,25 @@
   if(!root)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const pointer=matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px)');
+  const atmosphere=root.querySelector('.hs-atmosphere');
   const preview=root.querySelector('.hs-preview-pointer');
+  const stages = [...root.querySelectorAll('.hs-stages button')];
+  const panels = [...root.querySelectorAll('.hs-panel')];
+  const captions = [
+    'Build a storefront that shows available sizes and lets shoppers order from their phone.',
+    'Bring shoppers back to the collection with a campaign linked to the right products.',
+    'Route each order to stock control, notify the team and send a confirmation.'
+  ];
+  stages.forEach((button,i)=>button.addEventListener('click',()=>{
+    stages.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+    panels.forEach((el,j)=>el.classList.toggle('spotlight',i===j));
+    root.querySelector('#hs-preview-caption').textContent=captions[i];
+    if (matchMedia('(max-width:700px)').matches) panels[i].scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});
+  }));
   const entrances=new Set();
   let visible=typeof IntersectionObserver!=='function', frame=0, targetX=0, targetY=0, x=0, y=0;
   function settlePointer(){
-    root.querySelector('.hs-atmosphere').style.translate='';cancelAnimationFrame(frame);frame=0;targetX=targetY=x=y=0;preview.style.removeProperty('transform');
+    atmosphere.style.translate='';cancelAnimationFrame(frame);frame=0;targetX=targetY=x=y=0;preview.style.removeProperty('transform');
   }
   function sync(){
     root.classList.toggle('hs-motion',!reduced.matches);
@@ -32,7 +46,7 @@
     frame=0;
     if(!pointer.matches||reduced.matches||!visible||document.hidden){settlePointer();return;}
     x+=(targetX-x)*.12;y+=(targetY-y)*.12;
-    root.querySelector('.hs-atmosphere').style.translate = `${x*8}px ${y*8}px`;
+    atmosphere.style.translate = `${x*8}px ${y*8}px`;
     preview.style.transform=`translate3d(${x}px,${y}px,0) rotateX(${-y*.15}deg) rotateY(${x*.12}deg)`;
     if(Math.abs(x-targetX)+Math.abs(y-targetY)>.025)frame=requestAnimationFrame(move);
   }

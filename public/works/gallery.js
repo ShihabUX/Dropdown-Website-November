@@ -21,8 +21,16 @@ function transition(change) {
     el.animate?.([start,{opacity:1,transform:'none'}],{duration:350,easing:'cubic-bezier(.22,1,.36,1)'});
   }
 }
+const classification = document.querySelector('#classification');
+classification.addEventListener('change', () => filter(filters.find(b=>b.getAttribute('aria-pressed')==='true').dataset.category));
 function filter(category) {
-  visible = projects.filter(p=>category==='All works'||p.categories.includes(category));
+  window.studioEvent?.('portfolio_filter',{filter:category,type:classification.value});
+  const group=projects.filter(p=>!classification.value || p.status===classification.value);
+  const matches=(p,value)=>value==='All works'||p.categories.includes(value);
+  visible=group.filter(p=>matches(p,category));
+  filters.forEach(button=>{
+    button.querySelector('sup').textContent=group.filter(p=>matches(p,button.dataset.category)).length;
+  });
   transition(()=>{
     entries.forEach(el=>{el.hidden=!visible.some(p=>p.id===el.dataset.entry);});
     filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===category)));
@@ -40,7 +48,7 @@ layouts.forEach(b=>b.addEventListener('click',()=>{
   try {localStorage.setItem('work-layout',b.dataset.layout);} catch {}
 }));
 filters.forEach(b=>b.addEventListener('click',()=>filter(b.dataset.category)));
-document.querySelector('#work-empty button').addEventListener('click',()=>filter('All works'));
+document.querySelector('#work-empty button').addEventListener('click',()=>{classification.value='';filter('All works')});
 const trigger = project=>grid.querySelector('[data-project="'+project.id+'"]');
 bindProjectHistory(projects,trigger);
 grid.addEventListener('click',event=>{

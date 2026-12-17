@@ -33,8 +33,8 @@
   const ctaLabel = desktopCta?.firstChild?.textContent?.trim() || "Let's talk";
 
   const footerEmail = document.querySelector('footer .footer-email');
-  const emailHref = footerEmail?.getAttribute('href') || 'mailto:hello.dropdowndigital@gmail.com';
-  const emailText = footerEmail?.textContent?.trim() || 'hello.dropdowndigital@gmail.com';
+  const emailHref = footerEmail?.getAttribute('href') || 'mailto:hello@dropdowndigital.com';
+  const emailText = footerEmail?.textContent?.trim() || 'hello@dropdowndigital.com';
   const socialLinks = [...document.querySelectorAll('footer .footer-socials a')].map(link => ({
     label: link.textContent.trim(),
     href: link.getAttribute('href') || '#',

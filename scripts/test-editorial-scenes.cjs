@@ -8,7 +8,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8090';
   const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`)});
   await page.goto(base);await page.waitForTimeout(1400);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  const lines=await page.locator('.headline-inner').evaluateAll(els=>els.map(e=>{const b=e.getBoundingClientRect();return {left:b.left,right:b.right}}));
+  const lines=await page.locator('.hs-title-line').evaluateAll(els=>els.map(e=>{const b=e.getBoundingClientRect();return {left:b.left,right:b.right}}));
   assert(lines.every(b=>b.left>=0&&b.right<=width),`hero clipped ${width}`);
   await page.screenshot({path:`/tmp/editorial-hero-${width}.png`});
   await page.locator('.strip').evaluate(e=>e.scrollIntoView({behavior:'instant',block:'center'}));await page.waitForTimeout(100);
@@ -42,12 +42,12 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8090';
    await page.locator(sel).evaluate(e=>e.scrollIntoView({behavior:'instant',block:'start'}));await page.waitForTimeout(1100);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${sel} overflow ${width}`);
   }
-  if(width===1440){await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.mouse.move(1100,300);await page.waitForTimeout(350);assert.notEqual(await page.locator('.hero-depth').evaluate(e=>e.style.rotate),'0deg');}
-  if(width<768)assert.equal(await page.locator('.hero-depth').evaluate(e=>e.style.rotate),'');
+  if(width===1440){await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.mouse.move(1100,300);await page.waitForTimeout(350);assert.notEqual(await page.locator('.hs-preview-pointer').evaluate(e=>e.style.transform),'');}
+  if(width<768)assert.equal(await page.locator('.hs-preview-pointer').evaluate(e=>e.style.transform),'');
   await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(100);
   assert.equal(await page.locator('.strip-glass').evaluate(e=>getComputedStyle(e).display),'none');
   assert.equal(await page.locator('.strip-track').evaluate(e=>e.getAnimations().length),0);assert(await page.locator('.marquee-group[aria-hidden="true"]').evaluate(e=>e.hidden));
-  assert.equal(await page.locator('.hero-depth').evaluate(e=>getComputedStyle(e).transform),'none');
+  assert.equal(await page.locator('.hs-preview-pointer').evaluate(e=>getComputedStyle(e).transform),'none');
   assert.equal(await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running').length),0);
   assert.deepEqual(errors,[]);console.log(`PASS ${width}px: headings, scene reveals, automatic seamless ribbon and static glass, pointer policy, reduced motion, no overflow/errors`);await page.close();
  }

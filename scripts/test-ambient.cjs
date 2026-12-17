@@ -8,9 +8,9 @@ for(const width of [390,768,1440]){
  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`)});
  await page.goto(base);await page.waitForTimeout(1400);
  assert.equal(await page.locator('.motion-toggle').count(),0);
- assert(await page.evaluate(()=>document.getAnimations().every(a=>a.effect.getTiming().iterations!==Infinity)));
+ assert(await page.evaluate(()=>document.getAnimations().every(a=>a.effect.getTiming().iterations!==Infinity || a.effect.target.closest('.hero-studio,.strip'))));
  await page.waitForTimeout(3300);
- assert.equal(await page.locator('.hero-depth > img').evaluate(e=>e.getAnimations().filter(a=>a.playState==='running').length),0);
+ assert.equal(await page.locator('.hs-preview-enter').evaluate(e=>e.getAnimations().filter(a=>a.playState==='running').length),0);
  assert.equal(await page.locator('.client-card').count(),4);
  const expected=['https://wearmono.shop','https://diffoclothing.com/','https://nogoressetials.com/','https://sunlightdyeing.app/'];
  assert.deepEqual(await page.locator('.client-link').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),expected);

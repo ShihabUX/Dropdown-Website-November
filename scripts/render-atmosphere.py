@@ -20,6 +20,10 @@ for name, width, height in [('desktop', 768, 512), ('mobile', 384, 256)]:
     subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(source),
                     '-filter_complex', graph, '-loop', '-1',
                     str(assets / f'atmosphere-{name}.gif')], check=True)
+    subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y',
+                    '-i', str(assets / f'atmosphere-{name}.gif'),
+                    '-vf', 'fps=12,scale=iw*0.7:-2', '-c:v', 'libwebp_anim',
+                    '-quality', '73', '-loop', '0', str(assets / f'atmosphere-{name}.webp')], check=True)
 # Match the last camera position so switching to the still does not jump.
 subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y',
                 '-i', str(assets / 'atmosphere-desktop.gif'), '-vf', "select='eq(n,57)'",

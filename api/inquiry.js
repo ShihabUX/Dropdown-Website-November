@@ -1,10 +1,11 @@
 // Vercel Node function. Credentials stay on the server; no runtime packages required.
-const {createSign, createHash, randomUUID} = require('node:crypto');
+const {createSign, randomUUID} = require('node:crypto');
 const config = require('../config/inquiries.json');
 const services = require('../public/services.json');
 const HEADERS = ['Submitted at (UTC)', 'Name', 'Email', 'Phone', 'Business / brand', 'Service', 'Project goals', 'Submission ID'];
-const allowedServices = new Set(['Help choosing the right service', ...services.map(service => service.name)]);
+const allowedServices = new Set(['Help choosing the right service', 'Agency partnership', 'AI product photography', ...services.map(service => service.name)]);
 let cachedToken;
+const pending = new Map();
 
 function reply(res, status, body) {
   res.setHeader('Cache-Control', 'no-store');
@@ -12,14 +13,15 @@ function reply(res, status, body) {
 }
 function validate(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
-  const fields = {name:120, email:254, phone:40, business:180, service:160, goal:4000};
+  const fields = {name:120, email:254, phone:40, business:180, service:160, goal:4000, project:80, source:180, campaign:300};
   const result = {};
   for (const [key, limit] of Object.entries(fields)) {
-    const value = key === 'phone' && body[key] === undefined ? '' : body[key];
+    const value = ['phone','business','project','source','campaign'].includes(key) && body[key] === undefined ? '' : body[key];
     if (typeof value !== 'string' || value.length > limit) return null;
     result[key] = value.trim();
   }
-  if (!result.name || !result.business || !result.goal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(result.email) || !allowedServices.has(result.service)) return null;
+  if (!result.name || !result.goal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(result.email) || !allowedServices.has(result.service)) return null;
+  if (Object.entries(result).some(([key,value])=>key!=='goal' && /[\x00-\x1f\x7f]/.test(value))) return null;
   result.submissionId = typeof body.submissionId === 'string' && /^[a-f\d-]{36}$/i.test(body.submissionId) ? body.submissionId : randomUUID();
   return result;
 }
@@ -67,22 +69,17 @@ async function saveInquiry(data, token) {
   } else if (HEADERS.some((label, index) => header[index] !== label)) {
     throw new Error('sheet-header-mismatch');
   }
-  const row = [new Date().toISOString(), data.name, data.email, data.phone, data.business, data.service, data.goal, data.submissionId];
+  // Only read the ID column when retrying against an existing sheet.
+  if (header.length) {
+    const ids = await google('/values/'+encodeURIComponent(tab+'!H2:H'));
+    if (ids.values?.some(([id])=>id===data.submissionId)) return false;
+  }
+  const notes = [data.goal, data.project && 'Project: '+data.project, data.source && 'Source: '+data.source, data.campaign && 'Campaign: '+data.campaign].filter(Boolean).join('\n');
+  const row = [new Date().toISOString(), data.name, data.email, data.phone, data.business, data.service, notes, data.submissionId];
   // RAW keeps user input literal (including strings beginning with =, +, - or @).
   const saved = await google(`/values/${encodeURIComponent(tab+'!A:H')}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, 'POST', {values:[row]});
   if (saved.updates?.updatedRows !== 1) throw new Error('save-unconfirmed');
-}
-
-function sha256(str) {
-  if (!str) return null;
-  return createHash('sha256').update(String(str).trim().toLowerCase()).digest('hex');
-}
-
-function hashPhone(phone) {
-  if (!phone) return null;
-  const digits = String(phone).replace(/\D/g, '');
-  if (!digits) return null;
-  return createHash('sha256').update(digits).digest('hex');
+  return true;
 }
 
 function parseCookies(header = '') {
@@ -100,16 +97,12 @@ async function sendMetaConversion(data, req) {
   if (!token || !pixelId) return;
 
   const cookies = parseCookies(req.headers?.cookie || '');
-  const firstName = (data.name || '').trim().split(/\s+/)[0] || '';
   const ip = (req.headers?.['x-forwarded-for'] || '').split(',')[0].trim() || req.socket?.remoteAddress || '';
   const userAgent = req.headers?.['user-agent'] || '';
 
   const userData = {
     client_ip_address: ip || undefined,
     client_user_agent: userAgent || undefined,
-    em: [sha256(data.email)],
-    fn: firstName ? [sha256(firstName)] : undefined,
-    ph: data.phone ? [hashPhone(data.phone)].filter(Boolean) : undefined,
     fbp: cookies._fbp || undefined,
     fbc: cookies._fbc || undefined
   };
@@ -126,12 +119,11 @@ async function sendMetaConversion(data, req) {
         event_name: 'Lead',
         event_time: Math.floor(Date.now() / 1000),
         event_id: data.submissionId,
-        event_source_url: req.headers?.referer || `https://${req.headers?.host || 'dropdowndigital.com'}/#brief`,
+        event_source_url: 'https://www.dropdowndigital.com/',
         action_source: 'website',
         user_data: userData,
         custom_data: {
           content_name: data.service,
-          business: data.business,
           currency: 'BDT',
           value: 0
         }
@@ -171,13 +163,20 @@ module.exports = async function inquiry(req, res) {
   if (Buffer.byteLength(JSON.stringify(body ?? null)) > 16000) return reply(res,413,{ok:false,message:'Please shorten your project details.'});
   if (body?.website) return reply(res,400,{ok:false,message:'Unable to submit this inquiry.'});
   const data = validate(body);
-  if (!data) return reply(res,400,{ok:false,message:'Please check your name, email, business, service and project details.'});
+  if (!data) return reply(res,400,{ok:false,message:'Please check your name, email, service and project details.'});
   const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
   const key = process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY;
   if (!email || !key) return reply(res,503,{ok:false,message:'The inquiry form is temporarily unavailable. Your details have not been sent. Please try again later.'});
+  const id = data.submissionId;
   try {
-    await saveInquiry(data, await accessToken(email,key));
-    await sendMetaConversion(data, req);
+    if (!pending.has(id)) {
+      const task = accessToken(email,key)
+        .then(token=>saveInquiry(data,token))
+        .then(saved=>saved && sendMetaConversion(data, req).catch(()=>console.warn('Conversion unavailable')))
+        .finally(()=>pending.delete(id));
+      pending.set(id,task);
+    }
+    await pending.get(id);
     return reply(res,200,{ok:true,submissionId:data.submissionId});
   } catch (error) {
     // Never log submitted contact details, keys, tokens or upstream response bodies.

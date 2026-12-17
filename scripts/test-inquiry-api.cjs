@@ -58,3 +58,20 @@ test('validation and origin checks reject bad submissions before Google calls',a
 test('wrong headings preserve existing content; failed/unconfirmed saves never report success',async()=>{
  for(const mode of ['wrong-header','upstream-failure','unconfirmed']){const r=await run({mode});assert.equal(r.statusCode,502);assert.equal(r.body.ok,false);if(mode==='wrong-header')assert(!r.calls.some(c=>c.options.method==='PUT'||c.url.includes(':append')));}
 });
+test('optional business, contextual notes and header injection checks',async()=>{
+ const result=await run({body:{...valid,business:undefined,project:'Relay',source:'/works',service:'AI product photography'}});
+ assert.equal(result.statusCode,200);
+ const append=result.calls.find(c=>c.url.includes(':append'));
+ assert.match(JSON.parse(append.options.body).values[0][6],/Project: Relay/);
+ assert.equal((await run({body:{...valid,business:'bad\r\nBcc: bad@example.com'}})).statusCode,400);
+});
+test('private mail template requires positive acceptance and escapes the brief',async()=>{
+ const {notify}=require('../lib/inquiry-notification.cjs');
+ await notify({...valid,goal:'<test>'},async message=>{
+  assert.equal(message.replyTo,valid.email);
+  assert.match(message.html,/&lt;test&gt;/);
+  assert.match(message.text,/<test>/);
+  return {accepted:true};
+ });
+ await assert.rejects(notify(valid,async()=>({accepted:false})),/not confirmed/);
+});

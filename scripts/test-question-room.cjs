@@ -12,16 +12,16 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8098';
   assert.equal(await room.locator('.lb-pin').count(),3);assert.equal(await room.locator('.lb-note').count(),3);
   for(let i=1;i<=3;i++){
    const pin=room.locator(`.lb-pin[href="#lb-note-${i}"]`);await pin.scrollIntoViewIfNeeded();await pin.focus();await page.keyboard.press('Enter');await page.waitForTimeout(850);
-   assert(page.url().endsWith(`#lb-note-${i}`));assert.equal(await pin.getAttribute('aria-current'),'location');
+   assert.equal(new URL(page.url()).hash,'');assert.equal(await pin.getAttribute('aria-current'),'location');
    assert(await room.locator(`#lb-note-${i}`).evaluate(e=>e.classList.contains('is-active')));
    assert(await room.locator(`#lb-note-${i}`).evaluate(e=>e.getBoundingClientRect().top>=document.querySelector('header').offsetHeight-1),'anchor clears header');
   }
-  await page.goBack();await page.waitForTimeout(200);assert.equal(await room.locator('.lb-pin-two').getAttribute('aria-current'),'location');
+  await room.locator('.lb-pin-two').click();await page.waitForTimeout(850);assert.equal(await room.locator('.lb-pin-two').getAttribute('aria-current'),'location');
   await room.locator('#lb-note-1>a').click();await page.waitForTimeout(850);assert(await page.locator('#service-3').evaluate(e=>e.open&&!e.hidden));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal overflow');
   await page.emulateMedia({reducedMotion:'reduce'});await room.scrollIntoViewIfNeeded();await page.waitForTimeout(150);
   assert.equal(await room.evaluate(e=>e.getAnimations({subtree:true}).filter(a=>a.playState==='running').length),0);
-  assert.deepEqual(errors,[]);console.log(`PASS ${width}px: artwork, headline, annotation keyboard anchors, history, header offsets, service link, reduced motion, no overflow/errors`);await page.close();
+  assert.deepEqual(errors,[]);console.log(`PASS ${width}px: artwork, headline, annotation keyboard anchors, hash-free navigation, header offsets, service link, reduced motion, no overflow/errors`);await page.close();
  }
  const page=await browser.newPage({javaScriptEnabled:false});await page.goto(base);
  assert.equal(await page.locator('.lb-note').count(),3);await page.locator('.lb-pin-two').click();assert(page.url().endsWith('#lb-note-2'));

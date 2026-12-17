@@ -1,5 +1,6 @@
 // Refresh the indexable exhibition after editing the registry, covers, or site navigation.
 import { readFile, writeFile } from 'node:fs/promises';
+import { head } from './seo.mjs';
 import { categories, projects } from '../public/works/registry.js';
 import { cover } from '../public/works/covers.js';
 
@@ -18,7 +19,7 @@ function renderCard(project) {
   const media=manifest[project.id];
   const preview=media ? `<video class="preview-video" muted loop playsinline preload="none" poster="${media.poster}" aria-hidden="true"><source data-src="${media.webm.src}" type="video/webm"><source data-src="${media.mp4.src}" type="video/mp4"></video>` : '';
   return `<article class="exhibit" data-entry="${project.id}">
-    <a href="/works?project=${project.slug}" data-project="${project.id}" aria-label="Explore ${escape(project.title)}, ${label}, ${escape(project.industry)}">
+    <a href="/works?project=${project.slug}" data-project="${project.id}">
       <div class="exhibit-art" data-preview aria-hidden="true">${cover(project.id)}${preview}</div>
       <div class="exhibit-caption"><div class="exhibit-name"><span class="exhibit-no" aria-hidden="true">${project.id} /</span><h2>${escape(project.title)}</h2></div>
         <span class="exhibit-meta">${project.categories.join(' · ')}<small>${label}</small></span>
@@ -30,15 +31,10 @@ function layoutIcon(columns) {
   return `<svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true">${Array.from({length:columns}, (_, i) =>
     `<rect x="${i*20/columns+0.5}" y="1" width="${size}" height="14" rx="1" fill="currentColor"/>`).join('')}</svg>`;
 }
-const title = 'Works — Websites, Software &amp; Automation | Dropdown Digital';
-const description = 'Explore interactive websites, e-commerce experiences, business software and intelligent automation built and demonstrated by Dropdown Digital.';
 const output = `<!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${title}</title><meta name="description" content="${description}">
-  <link rel="canonical" href="https://www.dropdowndigital.com/works">
-  <meta property="og:type" content="website"><meta property="og:title" content="${title}">
-  <meta property="og:description" content="${description}"><meta property="og:url" content="https://www.dropdowndigital.com/works">
+  ${head('/works','Interactive websites, software and automation | Dropdown Digital','Explore 12 interactive projects, from a fashion store to retail operations, financial reporting and sales automation.')}
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/works/gallery.css"><link rel="stylesheet" href="/works/covers.css"><link rel="stylesheet" href="/works/overlay.css"><link rel="stylesheet" href="/works/experience.css"><link rel="stylesheet" href="/works/previews.css"><link rel="stylesheet" href="/mobile-nav.css">
 <script src="/theme.js"></script><link rel="stylesheet" href="/studio.css"></head><body id="top"><div class="work-shell">
@@ -54,7 +50,7 @@ const output = `<!doctype html>
       <div class="work-filters" role="group" aria-label="Project categories">
         ${categories.map((category,index)=>`<button type="button" data-category="${category}" aria-pressed="${!index}">${category}<sup>${index ? projects.filter(p=>p.categories.includes(category)).length : projects.length}</sup></button>`).join('\n')}
       </div>
-      <div class="work-settings"><button type="button" id="preview-pause" aria-pressed="false">Pause previews</button><span id="work-count" aria-live="polite">12 projects</span>
+      <div class="work-settings"><select id="classification" aria-label="Project type"><option value="">All types</option><option value="internal_project">Internal projects</option><option value="studio_concept">Studio concepts</option></select><button type="button" id="preview-pause" aria-pressed="false">Pause previews</button><span id="work-count" aria-live="polite">12 projects</span>
         <div class="view-options" role="group" aria-label="Gallery layout">
           ${['exhibition','compact'].map((layout,i)=>`<button type="button" data-layout="${layout}" aria-label="${layout === 'exhibition' ? 'Exhibition' : 'Compact'} layout" aria-pressed="${!i}" title="${layout === 'exhibition' ? 'Exhibition' : 'Compact'} layout">${layoutIcon(i ? 4 : 2)}</button>`).join('')}
         </div></div>
@@ -73,7 +69,7 @@ await writeFile(new URL('../public/works/index.html', import.meta.url), output);
 const missing = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Page not found — Dropdown Digital</title>
+<link rel="stylesheet" href="/editorial.css"><meta name="robots" content="noindex"><title>Page not found — Dropdown Digital</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/works/gallery.css"><link rel="stylesheet" href="/mobile-nav.css">
 <script src="/theme.js"></script><link rel="stylesheet" href="/studio.css">
@@ -82,10 +78,10 @@ ${siteChrome('header').replace(' aria-current="page"', '')}
 <main class="work-main">
   <section class="work-intro">
     <p class="work-eyebrow"><span aria-hidden="true"></span>404 / Page not found</p>
-    <h1>We can’t find that page.</h1>
+    <h1>We can’t find that page<span class="lost" aria-hidden="true"><svg class="direction" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 5 19 19M5 19h14V5"/></svg></span></h1>
     <div class="work-end"><a href="/">Back to home ↗</a><a href="/works">Explore our work ↗</a></div>
   </section>
-</main>${siteChrome('footer')}
+</main>${siteChrome('footer').replaceAll(' aria-current="page"', '')}
 </div><script src="/navigation.js" defer></script><script src="/mobile-nav.js" defer></script>
 </body></html>`;
 await writeFile(new URL('../public/404.html', import.meta.url), missing);

@@ -63,7 +63,7 @@
     } catch {
       return false;
     }
-    if (url.origin !== location.origin) return false;
+    if (url.origin !== location.origin || url.search) return false;
 
     const currentPath = normalizePath(location.pathname);
     const targetPath = normalizePath(url.pathname);

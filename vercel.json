@@ -8,6 +8,8 @@
     { "source": "/work", "destination": "/works", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/agency-partnership", "destination": "/agency-partnership/index.html" },
+    { "source": "/services/:slug", "destination": "/services/:slug/index.html" },
     { "source": "/works", "destination": "/works/index.html" }
   ],
   "functions": {

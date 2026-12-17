@@ -21,6 +21,11 @@ html = html.replace(/(src|data-animation|data-mobile-animation)="(assets\/[^"#]+
   const mime = file.endsWith('.svg') ? 'image/svg+xml' : file.endsWith('.gif') ? 'image/gif' : 'image/webp';
   return `${attribute}="data:${mime};base64,${readFileSync(new URL(file, root)).toString('base64')}${fragment}"`;
 });
+html = html.replace('<script defer src="/events.js"></script>', '')
+  .replace(/<link rel="stylesheet" href="\/(editorial|works\/covers).css">/g, (_,name) =>
+    `<style>${readFileSync(new URL(name+'.css',root),'utf8')}</style>`)
+  .replace(/url\(\/(assets\/hero-fonts\/[^)]+)\)/g, (_,file)=>`url(data:font/woff;base64,${readFileSync(new URL(file,root)).toString('base64')})`)
+  .replace(/src="\/(works\/art\/[^"]+)"/g, (_,file)=>`src="data:image/webp;base64,${readFileSync(new URL(file,root)).toString('base64')}"`);
 mkdirSync(dirname(output), { recursive: true });
 writeFileSync(output, html);
 console.log(output);

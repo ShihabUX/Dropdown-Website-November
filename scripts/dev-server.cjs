@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const inquiry = require('../api/inquiry.js');
 const root = path.resolve(__dirname,'../public');
-const types = {'.mp4':'video/mp4','.webm':'video/webm','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.gif':'image/gif'};
+const types = {'.mp4':'video/mp4','.webm':'video/webm','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.gif':'image/gif','.xml':'application/xml','.txt':'text/plain','.woff':'font/woff'};
 http.createServer(async (req,res)=>{
  const url = new URL(req.url,'http://localhost');
  if(url.pathname==='/api/inquiry'){
@@ -23,7 +23,7 @@ http.createServer(async (req,res)=>{
  }
  let file;
  const page = url.pathname === '/' ? '/index.html'
-   : ['/works', '/works/'].includes(url.pathname) ? '/works/index.html' : url.pathname;
+   : ['/works', '/works/'].includes(url.pathname) ? '/works/index.html' : /^\/(services\/[a-z-]+|agency-partnership)\/?$/.test(url.pathname) ? url.pathname.replace(/\/$/,'')+'/index.html' : url.pathname;
  try {file=path.resolve(root,'.'+decodeURIComponent(page));}
  catch {res.writeHead(400);res.end();return;}
  if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}

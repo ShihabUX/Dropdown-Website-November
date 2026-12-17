@@ -436,7 +436,7 @@ body { isolation:isolate; }
 .launch-story .ls-progress i { display:block; width:14px; height:1px; background:#aaa; }
 .launch-story .ls-cta { font-size:12px; min-height:48px; }.launch-story .ls-cta .arrow-icon { width:20px; height:20px; }
 /* The enhancement is enabled only after successful initialization. */
-.launch-story.is-story { height:440svh; }
+.launch-story.is-story { height:clamp(2100px,260svh,2500px); }
 .launch-story.is-story .ls-sticky { position:sticky; top:var(--ls-top,85px); height:calc(100svh - var(--ls-top,85px)); padding:0; }
 .launch-story.is-story .ls-meta { position:absolute; top:22px; left:6%; right:6%; }
 .launch-story.is-story .ls-opening { position:absolute; top:7%; left:6%; right:6%; padding:0; }
@@ -485,7 +485,7 @@ body { isolation:isolate; }
  .launch-story .ls-chapter-copy { grid-template-columns:1fr; gap:24px; }.launch-story .ls-chapter-copy h3 { font-size:23px; }
  .launch-story .ls-final h3 { font-size:23px; }.launch-story .ls-final p { font-size:13px; }
  .launch-story .ls-footer { flex-wrap:wrap; gap:12px; }.launch-story .ls-cta { width:100%; justify-content:space-between; }
- .launch-story.is-story { height:380svh; }
+ .launch-story.is-story { height:290svh; }
  .launch-story.is-story .ls-stage-shell { top:23%; bottom:max(32%,270px); left:6%; right:6%; }
  .launch-story.is-story .ls-copy-zone { bottom:126px; min-height:102px; }
  .launch-story.is-story .ls-chapter-copy h3 { font-size:21px; margin:8px 0; }.launch-story.is-story .ls-chapter-copy p { font-size:12px; }

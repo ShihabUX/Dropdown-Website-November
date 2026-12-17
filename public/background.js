@@ -1,4 +1,4 @@
-/* Decorative GIF introduction, then a quiet scroll-linked still. No runtime dependency. */
+/* Decorative animated WebP introduction, then a quiet scroll-linked still. No runtime dependency. */
 (() => {
   const scene = document.querySelector('.site-atmosphere');
   const image = scene?.querySelector('img');
